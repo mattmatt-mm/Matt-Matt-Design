@@ -23,6 +23,7 @@ import { useDockDrag } from "@/components/library/useDockDrag";
 import { track } from "@/lib/analytics";
 import { dockBackSteps, noDockBackSteps, subscribeToDockHistory } from "@/lib/dock-history";
 import { letsWorkPath, profilePath, profileTitle } from "@/lib/site";
+import { isV2Path } from "@/lib/site-version";
 
 const tabs = [
   { href: "/", label: "Home", icon: House },
@@ -49,6 +50,7 @@ export function AiDock({
   triggerRef?: Ref<HTMLButtonElement>;
 }) {
   const pathname = usePathname();
+  const inlineNavigation = isV2Path(pathname);
   const tapSound = useRef<HTMLAudioElement | null>(null);
 
   // Detail pages use compact navigation. A walkthrough has a single exit.
@@ -70,7 +72,7 @@ export function AiDock({
             : pathname.startsWith("/fun/")
               ? ["/fun", "Back to Fun"]
               : [profilePath, `Back to ${profileTitle}`];
-  const tabsHidden = aiOpen || detail;
+  const tabsHidden = aiOpen || detail || inlineNavigation;
 
   const router = useRouter();
   const backSteps = useSyncExternalStore(subscribeToDockHistory, dockBackSteps, noDockBackSteps);
@@ -115,6 +117,7 @@ export function AiDock({
     <>
       <div
         className="site-content-mask"
+        data-inline-navigation={inlineNavigation || undefined}
         data-ai-open={aiOpen ? "true" : "false"}
         aria-hidden="true"
       >
@@ -126,6 +129,7 @@ export function AiDock({
       </div>
       <div
         className="site-dock-row"
+        data-inline-navigation={inlineNavigation || undefined}
         data-ai-open={aiOpen ? "true" : "false"}
         data-detail={detail ? "true" : "false"}
         data-walkthrough={walkthrough ? "true" : undefined}
@@ -143,7 +147,7 @@ export function AiDock({
           <nav
             className="site-dock"
             aria-label="Portfolio sections"
-            aria-hidden={aiOpen || undefined}
+            aria-hidden={aiOpen || inlineNavigation || undefined}
             data-has-active={activeIndex === -1 ? "false" : "true"}
             {...dragHandlers}
           >

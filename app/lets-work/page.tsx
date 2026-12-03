@@ -69,7 +69,7 @@ export default async function LetsWorkPage() {
     <Column>
       <main>
         <header className="flex flex-wrap items-center justify-between gap-4">
-          <h1 className="text-title">Let’s work</h1>
+          <h1 data-page-heading className="text-title">Let’s work</h1>
           <a className="home-feed-action home-feed-primary press-shrink" href={`mailto:${email}`}>
             Contact me
           </a>

@@ -102,7 +102,7 @@ export function PortfolioLaunch({
   useLayoutEffect(() => {
     const screen = dialog.current;
     const { dataset } = document.documentElement;
-    if (!screen || dataset.portfolioLaunch !== "pending") return;
+    if (!screen || (!embedded && dataset.portfolioLaunch !== "pending")) return;
 
     try {
       screen.showModal();
@@ -123,7 +123,7 @@ export function PortfolioLaunch({
         if (!screen.open && dataset.portfolioLaunch === "pending") endPortfolioLaunch();
       });
     };
-  }, []);
+  }, [embedded]);
 
   const finish = useCallback(() => {
     const screen = dialog.current;

@@ -17,7 +17,7 @@ export default async function PullCardPreviewPage() {
   return (
     <div className={styles.pullPreview}>
       <PortfolioLaunch name={person.name} role={role} stickers={getBadgeStickers(settings.recognitions)} embedded>
-        <RowList rows={experience.map(({ title, group }) => ({ title, group }))} />
+        <RowList rows={experience.map(({ slug, title, group }) => ({ slug, title, group }))} />
       </PortfolioLaunch>
       <main id="portfolio-home" tabIndex={-1} className="grid min-h-svh content-center justify-center gap-2 px-6 text-center outline-none">
         <p className="text-muted-readable">{role}</p>

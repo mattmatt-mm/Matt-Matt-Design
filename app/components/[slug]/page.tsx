@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { SiteLink as Link } from "@/components/site/SiteLink";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "@phosphor-icons/react/dist/ssr/ArrowLeft";
 import { JsonLd } from "@/components/JsonLd";
@@ -13,6 +13,7 @@ import {
   libraryRegistryPath,
 } from "@/lib/component-library";
 import { getLibrarySource } from "@/lib/component-library-source";
+import { PULL_CARD_PREVIEW_PATH } from "@/lib/portfolio-launch";
 import { siteUrl } from "@/lib/site";
 import { componentSchema } from "@/lib/structured-data";
 import styles from "@/components/library/Library.module.css";
@@ -39,10 +40,10 @@ export default async function ComponentPage({ params }: Props) {
   return (
     <main className={`${styles.layout} ${styles.detail}`}>
       <JsonLd data={componentSchema(component, files.length > 0)} />
-      <Link href={componentsPath} className={styles.back}><ArrowLeft size={16} aria-hidden /> Components</Link>
+      <Link href={componentsPath} data-page-back className={styles.back}><ArrowLeft size={16} aria-hidden /> Components</Link>
       <header className={styles.header}>
         <div>
-          <h1 className="text-title">{component.title}</h1>
+          <h1 data-page-heading className="text-title">{component.title}</h1>
           <p>{component.description}</p>
         </div>
         <CopyLibraryText text={component.prompt} label="Copy prompt" />
@@ -55,20 +56,21 @@ export default async function ComponentPage({ params }: Props) {
           <h2 className="text-section font-bold">Usage</h2>
           <p>Add <a href="https://reactbits.dev/components/lanyard">React Bits Lanyard</a> to your project and pass in your badge artwork. This example uses Matt’s badge and strap settings.</p>
           <CopyableCode title="PortfolioBadge.tsx" text={component.usage} />
-          <p>On <Link href={component.exampleHref}>Home</Link>, the badge also reports pull progress to the portfolio’s reveal animation.</p>
+          <p>In the <Link href={PULL_CARD_PREVIEW_PATH}>pull-card preview</Link>, the badge reports pull progress to the portfolio’s reveal animation.</p>
         </section>
       ) : (
         <>
           <section className={styles.spec} aria-label="Install">
             <h2 className="text-section font-bold">Install</h2>
             <LibraryInstall canonicalOrigin={siteUrl} registryPath={libraryRegistryPath(component.slug)} dependencies={component.installDependencies} />
-            <p>For manual setup, install the dependencies and copy the source files into your project’s <code>components/{component.slug}</code> folder.</p>
+            <p>For manual setup, {component.installDependencies.length > 0 ? "install the dependencies and " : ""}copy the source files into your project’s <code>components/{component.slug}</code> folder.</p>
           </section>
           <section className={styles.spec} aria-label="Usage">
             <h2 className="text-section font-bold">Usage</h2>
             <CopyableCode title={component.title} text={component.usage} />
             <p>{component.dependencies}</p>
             <Link href={component.exampleHref}>See it in use</Link>
+            {"articleHref" in component && <Link href={component.articleHref}>Read the design notes</Link>}
           </section>
           <section className={`${styles.spec} ${styles.sourceSpec}`} aria-label="Source">
             <h2 className="text-section font-bold">Source</h2>

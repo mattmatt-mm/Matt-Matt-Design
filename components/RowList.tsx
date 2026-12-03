@@ -1,6 +1,8 @@
-import Link from "next/link";
+import { ExperienceLogo } from "@/components/ExperienceLogo";
+import { SiteLink as Link } from "@/components/site/SiteLink";
 
 export type Row = {
+  slug: string;
   title: string;
   href?: string;
   group: string;
@@ -8,10 +10,17 @@ export type Row = {
 
 function Title({ row, cursor }: { row: Row; cursor?: string }) {
   const external = row.href?.startsWith("http");
+  const layout = "flex w-fit items-center gap-1";
+  const label = (
+    <>
+      <ExperienceLogo slug={row.slug} title={row.title} size={16} />
+      <span>{row.title}</span>
+    </>
+  );
 
-  if (!row.href) return <>{row.title}</>;
+  if (!row.href) return <span className={layout}>{label}</span>;
 
-  const className = "press-shrink inline-block no-underline hover:opacity-60";
+  const className = `${layout} press-shrink no-underline hover:opacity-60`;
 
   if (external) {
     return (
@@ -22,14 +31,14 @@ function Title({ row, cursor }: { row: Row; cursor?: string }) {
         rel="noopener noreferrer"
         target="_blank"
       >
-        {row.title}
+        {label}
       </a>
     );
   }
 
   return (
     <Link href={row.href} className={className} data-cursor={cursor}>
-      {row.title}
+      {label}
     </Link>
   );
 }
@@ -58,7 +67,7 @@ export function RowList({
           <dd>
             <ul className="flex flex-col gap-1">
               {projects.map((project) => (
-                <li key={project.title}>
+                <li key={project.slug}>
                   <Title row={project} cursor={cursor} />
                 </li>
               ))}

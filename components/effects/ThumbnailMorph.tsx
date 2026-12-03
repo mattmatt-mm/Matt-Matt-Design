@@ -73,7 +73,8 @@ export function ThumbnailMorph() {
       const link = (event.target as Element | null)?.closest<HTMLAnchorElement>(
         "a[data-morph]",
       );
-      const source = link?.querySelector<HTMLElement>("img, video");
+      const source = link?.querySelector<HTMLElement>("img, video")
+        ?? link?.closest("[data-morph-card]")?.querySelector<HTMLElement>("img, video");
       const slug = link?.dataset.morph;
       if (!link || !source || !slug) return;
 

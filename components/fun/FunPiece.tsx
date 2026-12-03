@@ -2,6 +2,7 @@ import Image from "next/image";
 import type { CSSProperties } from "react";
 import { FunVideo } from "@/components/fun/FunVideo";
 import { SitePhotobook } from "@/components/photobook/SitePhotobook";
+import { SiteLink } from "@/components/site/SiteLink";
 import { VideoPlayer } from "@/components/VideoPlayer";
 import type { FunMedia, FunPiece as Piece } from "@/lib/content";
 
@@ -28,6 +29,7 @@ export function FunPiece({ piece, bookPages }: { piece: Piece; bookPages: FunMed
   const cover = bookPages[0];
   const hero = cover ?? image;
   const external = piece.href?.startsWith("http");
+  const ProjectLink = external ? "a" : SiteLink;
   const details = [
     hero && { label: "Resolution", value: `${hero.width} × ${hero.height}` },
     piece.date && { label: "Date", value: longDate(piece.date) },
@@ -102,7 +104,7 @@ export function FunPiece({ piece, bookPages }: { piece: Piece; bookPages: FunMed
 
       <div className="fun-piece-details">
         <div>
-          <h1 className="text-section font-bold">{piece.title}</h1>
+          <h1 data-page-heading className="text-section font-bold">{piece.title}</h1>
           {piece.subtitle ? <p className="text-muted">{piece.subtitle}</p> : null}
         </div>
         {details.length > 0 && (
@@ -116,14 +118,14 @@ export function FunPiece({ piece, bookPages }: { piece: Piece; bookPages: FunMed
           </dl>
         )}
         {piece.href && (
-          <a
+          <ProjectLink
             href={piece.href}
             data-cursor={external ? "View website" : "View project"}
             {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
             className="self-start"
           >
             {external ? "View website" : "View project"}
-          </a>
+          </ProjectLink>
         )}
       </div>
 

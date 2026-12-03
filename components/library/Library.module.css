@@ -93,6 +93,24 @@
   aspect-ratio: 1;
 }
 .dockThumb span:first-child { border-radius: 50%; box-shadow: var(--shadow-navigation-active); }
+.railThumb {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+  width: min(64%, 192px);
+}
+
+.railThumbMarkers,
+.railThumbText { display: grid; }
+.railThumbMarkers { gap: 7px; }
+.railThumbMarkers span { width: 16px; height: 1px; background: var(--color-muted-readable); }
+.railThumbMarkers span:nth-child(2) { width: 24px; background: var(--color-fg); }
+.railThumbText { gap: 8px; }
+.railThumbText span { height: 1px; background: var(--color-line); }
+.railThumbText span:first-child { width: 56%; background: var(--color-muted-readable); }
+.railThumbText span:last-child { width: 76%; }
+
 .bookThumb {
   position: relative;
   display: flex;
@@ -208,6 +226,24 @@
 .demoDock {
   position: absolute;
   bottom: 24px;
+}
+
+.railExample {
+  display: grid;
+  width: min(100%, 34rem);
+  min-block-size: 16rem;
+  grid-template-columns: minmax(0, 10rem) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(12px, 4vw, 48px);
+  margin-inline: auto;
+  padding-inline: 12px;
+}
+
+.railExampleContent { display: grid; gap: 8px; }
+.railExampleContent p { color: var(--color-muted-readable); }
+
+@media (max-width: 480px) {
+  .railExample { grid-template-columns: minmax(0, 3fr) minmax(0, 4fr); }
 }
 
 .labSource { padding: 0 var(--lab-inset) var(--lab-inset); }

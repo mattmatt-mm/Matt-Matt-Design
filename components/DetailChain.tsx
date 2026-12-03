@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { isV2Path, v2Href } from "@/lib/site-version";
 
 /**
  * Runs a tour of detail pages — case studies under `/work`, posts under
@@ -64,6 +65,7 @@ export function DetailChain({
     // runs this script still shows everything.
     root.dataset.chain = "ready";
     let current = window.location.pathname;
+    const versioned = isV2Path(current);
 
     const update = () => {
       let active = articles[0];
@@ -87,7 +89,8 @@ export function DetailChain({
         if (open) active = articles[i];
       });
 
-      const path = `${basePath}/${active.dataset.chainEntry}`;
+      const entryPath = `${basePath}/${active.dataset.chainEntry}`;
+      const path = versioned ? v2Href(entryPath) : entryPath;
       if (path === current) return;
       current = path;
       announce(active);

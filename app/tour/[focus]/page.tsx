@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { SiteLink as Link } from "@/components/site/SiteLink";
 import { notFound } from "next/navigation";
 import { CaseStudyChain } from "@/components/CaseStudyChain";
 import { Column } from "@/components/Column";

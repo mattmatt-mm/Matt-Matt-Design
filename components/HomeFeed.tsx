@@ -2,13 +2,22 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { Suspense, useContext } from "react";
+import { Suspense, useContext, useState } from "react";
+import { ListBullets } from "@phosphor-icons/react/dist/ssr/ListBullets";
+import { SquaresFour } from "@phosphor-icons/react/dist/ssr/SquaresFour";
 import { GUIDED_WALKTHROUGH_LABEL, PortfolioActions } from "@/components/ai/PortfolioActions";
-import { GalleryList, type GalleryEntry } from "@/components/GalleryList";
+import { PreviewGallery, type GalleryEntry, type GalleryLayout } from "@/components/home/PreviewGallery";
+import { TabFace } from "@/components/site/TabFace";
+import tabStyles from "@/components/site/V2Navigation.module.css";
 import { parseFocus, type Discipline } from "@/lib/disciplines";
 import { letsWorkPath } from "@/lib/site";
 
 type FeedProps = { entries: GalleryEntry[] };
+
+const galleryViews = [
+  { layout: "list", label: "List", icon: ListBullets },
+  { layout: "grid", label: "Grid", icon: SquaresFour },
+] as const;
 
 function matchingEntries(entries: GalleryEntry[], picks: Discipline[]) {
   return picks.length
@@ -27,6 +36,7 @@ function FeedView({
   selected: Discipline[];
 }) {
   const openAction = useContext(PortfolioActions);
+  const [layout, setLayout] = useState<GalleryLayout>("grid");
   const shown = matchingEntries(entries, selected);
 
   return (
@@ -55,7 +65,26 @@ function FeedView({
         >
           {selected.length ? resultLabel(shown.length, entries.length) : ""}
         </p>
-        {shown.length > 0 ? <GalleryList entries={shown} /> : <p>No matching work.</p>}
+        {shown.length > 0 ? (
+          <>
+            <div className={`${tabStyles.tabs} mb-2 font-site-allo text-base`} role="group" aria-label="Gallery layout">
+              {galleryViews.map(({ layout: view, label, icon: Icon }) => (
+                <button
+                  key={view}
+                  type="button"
+                  className={`${tabStyles.tab} cursor-pointer`}
+                  aria-label={label}
+                  aria-pressed={layout === view}
+                  aria-controls="home-gallery"
+                  onClick={() => setLayout(view)}
+                >
+                  <TabFace icon={<Icon size={16} />} label={label} />
+                </button>
+              ))}
+            </div>
+            <PreviewGallery entries={shown} id="home-gallery" layout={layout} />
+          </>
+        ) : <p>No matching work.</p>}
       </div>
     </>
   );

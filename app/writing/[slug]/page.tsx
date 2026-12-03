@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
+import { SiteLink as Link } from "@/components/site/SiteLink";
 import { notFound } from "next/navigation";
 import { ChainGate } from "@/components/ChainGate";
 import { Column } from "@/components/Column";
@@ -82,7 +82,7 @@ export default async function WritingPost({ params }: Props) {
               className={i > 0 ? "mt-32" : undefined}
             >
               {i === 0 ? (
-                <h1 className="text-title" lang={lang}>
+                <h1 data-page-heading className="text-title" lang={lang}>
                   {post.title}
                 </h1>
               ) : (

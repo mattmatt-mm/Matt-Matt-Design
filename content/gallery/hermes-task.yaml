@@ -1,6 +1,7 @@
 caption: One message in Telegram, and the app updates itself
 projectName: Hermes Task
 project: hermes-task
+homeOrder: 5
 image: /images/gallery/hermes-task.webp
 alt: On a cobalt ground, the Hermes Task wordmark sits beside a speech
   bubble reading "I met Manus at Leap East. I need to send a proposal tomorrow."

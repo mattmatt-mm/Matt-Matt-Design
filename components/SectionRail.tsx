@@ -1,24 +1,14 @@
 "use client";
 
+import { SectionRail as Rail, type SectionRailItem } from "@mattmattdesign/section-rail";
 import { useEffect, useRef, useState } from "react";
-
-type Section = { id: string; text: string };
 
 /** How far down the viewport a heading must pass to become the current one. */
 const READ_LINE = 0.3;
 
-/**
- * The quiet table of contents beside a detail page: the current entry's `##`
- * headings, muted, with the one being read in the foreground colour. It
- * follows `DetailChain` — once the next entry's gate opens, it lists that
- * entry instead. Hidden where there is no room beside the column, and when an
- * entry has fewer than two sections. Case-study imagery breaks out of the
- * column and passes beneath the rail, so the rail steps aside (fades) while an
- * image or video overlaps it. Styles are `.section-rail` in
- * globals.css; see doc/reading-width-rail-cursor-stats-plan.md.
- */
+/** Supplies the current detail-chain headings and hides the rail over breakout media. */
 export function SectionRail() {
-  const [sections, setSections] = useState<Section[]>([]);
+  const [sections, setSections] = useState<SectionRailItem[]>([]);
   const [current, setCurrent] = useState<string | null>(null);
   const [covered, setCovered] = useState(false);
   const ref = useRef<HTMLElement>(null);
@@ -101,27 +91,13 @@ export function SectionRail() {
     };
   }, []);
 
-  if (sections.length < 2) return null;
-
   return (
-    <nav
+    <Rail
       ref={ref}
-      aria-label="Sections"
-      className="section-rail"
-      data-covered={covered ? "" : undefined}
-    >
-      <ul>
-        {sections.map((s) => (
-          <li key={s.id}>
-            <a
-              href={`#${s.id}`}
-              aria-current={s.id === current ? "location" : undefined}
-            >
-              {s.text}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
+      className="section-rail-fixed"
+      sections={sections}
+      current={current}
+      covered={covered}
+    />
   );
 }

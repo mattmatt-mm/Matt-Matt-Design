@@ -5,6 +5,7 @@ import type { InstallableModule, SourceFile } from "./component-library";
 const sources: Record<InstallableModule["slug"], { directory: string; files: string[] }> = {
   notes: { directory: "components", files: ["Notes.tsx", "notes.css", "SiteSquircle.tsx"] },
   "dynamic-dock": { directory: "components/library", files: ["DynamicDock.tsx", "DynamicDock.module.css", "useDockDrag.ts"] },
+  "section-rail": { directory: "packages/section-rail", files: ["SectionRail.tsx", "section-rail.css"] },
   flipbook: { directory: "components/photobook", files: ["Photobook.tsx", "Photobook.module.css", "page-fold.ts"] },
 };
 

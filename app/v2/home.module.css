@@ -1,0 +1,330 @@
+.home {
+  --home-grid: repeat(12, minmax(0, 1fr));
+  --home-grid-inset: 1rem;
+  --home-divider-inset: 0.25rem;
+  --home-list-row-height: 1.5rem;
+  --home-project-gap: 0.75rem;
+  container-type: inline-size;
+  position: relative;
+  width: var(--wide-page-width);
+  margin-inline: auto;
+}
+
+.hero,
+.masthead,
+.editorial,
+.footer {
+  display: grid;
+  grid-template-columns: var(--home-grid);
+}
+
+.main:focus {
+  outline: none;
+}
+
+.hero {
+  --hero-bottom: clamp(2.5rem, 5vw, 6.5rem);
+  position: relative;
+  isolation: isolate;
+  grid-column: 1 / -1;
+  padding-block: clamp(2.5rem, 4vw, 7rem) var(--hero-bottom);
+}
+
+.title {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: var(--home-grid);
+  font-family: var(--font-v2-hero), Georgia, serif;
+  font-size: clamp(2.5rem, 3.85vw, 6rem);
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+.title > span {
+  grid-column: 1 / -1;
+}
+
+.title > span:nth-of-type(2) {
+  grid-column-start: 5;
+  margin-block-start: clamp(1rem, 2vw, 3rem);
+  margin-inline-start: var(--home-grid-inset);
+}
+
+.title > span:nth-of-type(3) {
+  grid-column-start: 9;
+  margin-block-start: clamp(1.5rem, 3.8vw, 5.5rem);
+  margin-inline-start: var(--home-grid-inset);
+}
+
+.heroAside {
+  position: absolute;
+  inset-block-end: var(--hero-bottom);
+  inset-inline-start: 0;
+  display: grid;
+  max-width: 15rem;
+  justify-items: start;
+  gap: 0.5rem;
+  color: var(--color-muted-readable);
+}
+
+.heroAside button {
+  color: var(--color-fg);
+  text-align: start;
+  text-decoration: underline;
+  text-decoration-color: var(--color-line);
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+
+.heroAside button:hover {
+  text-decoration-color: currentColor;
+}
+
+.clients {
+  grid-column: 5 / 10;
+  container-type: inline-size;
+  padding: 0.5rem var(--home-grid-inset);
+}
+
+.home .clients h2 {
+  font-family: var(--font-site-allo);
+  font-size: var(--text-base);
+  font-weight: 400;
+  line-height: var(--text-base--line-height);
+  letter-spacing: normal;
+}
+
+.clientList {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.25rem;
+  margin-block-start: 1.25rem;
+}
+
+.clientTile {
+  display: flex;
+  height: 3.75rem;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding-inline: 0.5rem;
+  background: light-dark(
+    color-mix(in srgb, var(--color-fg) 8%, var(--color-bg)),
+    var(--color-ai-response)
+  );
+}
+
+.clientTile img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.twoSigma {
+  width: 7.625rem;
+}
+
+.mckinsey {
+  width: 6.25rem;
+}
+
+.hsbc {
+  width: 5.75rem;
+}
+
+.pfizer {
+  width: 5rem;
+}
+
+.editorial,
+.projects,
+.footer {
+  padding: 2rem 0 3rem;
+}
+
+.sectionLabel {
+  grid-column: 1 / 5;
+}
+
+.home h2 {
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+.sectionAction {
+  display: inline-block;
+  margin-block-start: 0.5rem;
+  color: var(--color-muted-readable);
+  font-size: 0.875rem;
+}
+
+.editorialList {
+  --divider-sweep-end: 0px;
+  grid-column: 5 / 9;
+  padding-inline: var(--home-grid-inset);
+}
+
+dl.editorialList {
+  --home-divider-inset: 0.5rem;
+}
+
+.editorialList,
+.experienceGroup ul {
+  display: grid;
+  align-content: start;
+  row-gap: var(--home-divider-inset);
+}
+
+.experienceGroup {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  column-gap: 0.5rem;
+}
+
+:is(.experienceGroup, .experienceGroup li, .writingItem):not(:last-child) {
+  position: relative;
+  padding-block-end: calc(var(--home-divider-inset) + 1px);
+}
+
+:is(.experienceGroup, .experienceGroup li, .writingItem):not(:last-child)::before {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: 0;
+  height: 1px;
+  background: var(--color-line);
+  pointer-events: none;
+  content: "";
+}
+
+.experienceGroup li:not(:last-child) {
+  --divider-sweep-inset-start: calc(var(--home-list-row-height) + var(--home-project-gap));
+}
+
+.experienceGroup:not(:last-child):has(li:last-child:is(:hover, :has(:focus-visible))),
+.experienceGroup li:not(:last-child):is(:hover, :has(:focus-visible)),
+.writingItem:not(:last-child):is(:hover, :has(:focus-visible)),
+/* The last row uses the divider directly above it. */
+.experienceGroup:has(+ .experienceGroup:last-child li:only-child:is(:hover, :has(:focus-visible))),
+.experienceGroup:last-child li:has(+ li:last-child:is(:hover, :has(:focus-visible))),
+.writingItem:has(+ .writingItem:last-child:is(:hover, :has(:focus-visible))) {
+  --active-divider-pulse: var(--divider-pulse);
+}
+
+.experienceGroup li:not(:last-child)::before {
+  inset-inline-start: var(--divider-sweep-inset-start);
+}
+
+.experienceGroup dt {
+  color: var(--color-muted-readable);
+  font-size: 0.875rem;
+  line-height: var(--home-list-row-height);
+  font-variant-numeric: tabular-nums;
+}
+
+.experienceGroup dd li > :is(a, span) {
+  display: flex;
+  align-items: center;
+  gap: var(--home-project-gap);
+  min-height: var(--home-list-row-height);
+  width: fit-content;
+  text-decoration: none;
+}
+
+.stickerStack {
+  --badge-stickers-height: clamp(2.5rem, 12cqi, 8rem);
+  grid-column: 10 / -1;
+  align-self: center;
+  justify-self: center;
+}
+
+.writingItem a {
+  display: grid;
+  min-height: var(--home-list-row-height);
+  align-content: center;
+  text-decoration: none;
+}
+
+.projects h2 {
+  margin-block-end: 1rem;
+}
+
+.footer {
+  row-gap: 1rem;
+}
+
+.footer > h2 {
+  grid-column: 1 / 5;
+}
+
+.footer > div {
+  grid-column: 5 / 9;
+}
+
+.footer > a {
+  grid-column: 10 / -1;
+  justify-self: end;
+  align-self: start;
+}
+
+@media (max-width: 47rem) {
+  .home {
+    --home-grid-inset: 0.75rem;
+  }
+}
+
+@container (max-width: 44rem) {
+  .hero {
+    --hero-bottom: 2.5rem;
+    padding-block-start: 2rem;
+  }
+
+  .title > span:nth-of-type(2) {
+    grid-column-start: 3;
+  }
+
+  .title > span:nth-of-type(3) {
+    grid-column-start: 5;
+  }
+
+  .heroAside {
+    position: static;
+    grid-column: 1 / -1;
+    margin-block-start: 1rem;
+  }
+
+  .clients {
+    grid-column: 1 / -1;
+    padding-inline: 0;
+  }
+
+  .editorial,
+  .footer {
+    row-gap: 1rem;
+  }
+
+  .sectionLabel {
+    grid-column: 1 / -1;
+  }
+
+  .editorialList {
+    grid-column: 1 / 10;
+    padding-inline-start: 0;
+  }
+
+  .footer > :is(h2, div, a) {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+}
+
+@container (max-width: 22rem) {
+  .clientList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .experienceGroup {
+    grid-template-columns: 2.25rem minmax(0, 1fr);
+  }
+}

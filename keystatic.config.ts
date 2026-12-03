@@ -46,6 +46,26 @@ const lottieComponents = {
  * components/Points.tsx and components/Flows.tsx render them.
  */
 const explainerComponents = {
+  "rail-boundary": block({
+    label: "Section rail trial",
+    description: "Shows one iteration of the section rail.",
+    schema: {
+      variant: fields.select({
+        label: "Iteration",
+        options: [
+          { label: "Always-visible headings", value: "headings" },
+          { label: "Wide lines", value: "wide" },
+          { label: "Two-stage reveal", value: "staged" },
+        ],
+        defaultValue: "staged",
+      }),
+      sections: fields.array(fields.text({ label: "Heading" }), {
+        label: "Example links",
+        description: "Use the exact section headings from this article.",
+        itemLabel: (props) => props.value || "Heading",
+      }),
+    },
+  }),
   "isd-hero": block({
     label: "ISD dot hero",
     description:
@@ -458,7 +478,12 @@ export default config({
         caption: fields.slug({ name: { label: "Caption" } }),
         projectName: fields.text({
           label: "Project name",
-          description: "The grey second line under the caption.",
+          description: "The heading shown below the thumbnail.",
+        }),
+        leadTestimonial: fields.relationship({
+          label: "Project lead testimonial",
+          collection: "comments",
+          description: "Shows the project lead’s name linked to their testimonial.",
         }),
         disciplines: fields.multiselect({
           label: "Feed filters",
@@ -489,7 +514,12 @@ export default config({
         }),
         date: fields.date({
           label: "Date",
-          description: "Newest first.",
+          description: "Used to sort entries by date when no homepage order takes priority.",
+        }),
+        homeOrder: fields.integer({
+          label: "Original homepage order",
+          description: "Smaller numbers come first. Leave blank to place this entry after explicitly ordered projects.",
+          validation: { min: 1 },
         }),
       },
     }),
