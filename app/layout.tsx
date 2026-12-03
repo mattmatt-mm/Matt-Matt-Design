@@ -12,6 +12,7 @@ import {
 } from "@/lib/site";
 import { AIExperience } from "@/components/ai/AIExperience";
 import { getTourCatalog } from "@/lib/content";
+import { DetailTransition } from "@/components/effects/DetailTransition";
 import { SmoothScrollLens } from "@/components/effects/SmoothScrollLens";
 import { ImageZoom } from "@/components/effects/ImageZoom";
 import { ThumbnailMorph } from "@/components/effects/ThumbnailMorph";
@@ -86,9 +87,11 @@ export default async function RootLayout({
           bugs anywhere inside the app are still reported. */}
       <body suppressHydrationWarning>
         <SquircleNoScript />
-        <AIExperience tourCatalog={tourCatalog}>
-          <div data-lens-content>{children}</div>
-        </AIExperience>
+        <DetailTransition>
+          <AIExperience tourCatalog={tourCatalog}>
+            <div data-lens-content>{children}</div>
+          </AIExperience>
+        </DetailTransition>
         <SmoothScrollLens />
         <ImageZoom />
         <ThumbnailMorph />

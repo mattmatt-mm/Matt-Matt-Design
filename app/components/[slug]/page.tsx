@@ -38,7 +38,7 @@ export default async function ComponentPage({ params }: Props) {
   const files = "installDependencies" in component ? await getLibrarySource(component.slug) : [];
 
   return (
-    <main className={`${styles.layout} ${styles.detail}`}>
+    <main className={styles.layout}>
       <JsonLd data={componentSchema(component, files.length > 0)} />
       <Link href={componentsPath} data-page-back className={styles.back}><ArrowLeft size={16} aria-hidden /> Components</Link>
       <header className={styles.header}>

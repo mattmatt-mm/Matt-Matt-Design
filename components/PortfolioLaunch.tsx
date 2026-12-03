@@ -40,10 +40,14 @@ async function pictureSurface(target: HTMLElement, { width, height, scale, ignor
     background: getComputedStyle(document.body).backgroundColor,
     skip: (node) => ignore(node) || node.matches("dialog, nextjs-portal, [data-dw-skip]"),
     force: (node) => {
-      const borderWidth = { "border-width": getComputedStyle(node).borderWidth };
-      if (node !== target) return borderWidth;
+      // Focus indicators belong to the live page. Keep them off the wave texture.
+      const decoration = {
+        "border-width": getComputedStyle(node).borderWidth,
+        outline: "none",
+      };
+      if (node !== target) return decoration;
       return {
-        ...borderWidth,
+        ...decoration,
         position: "absolute",
         inset: "0",
         margin: "0",

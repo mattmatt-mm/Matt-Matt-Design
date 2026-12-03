@@ -1,0 +1,30 @@
+.layer {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  overflow: clip;
+  touch-action: none;
+}
+
+.shade,
+.sheet {
+  position: absolute;
+  inset: 0;
+}
+
+.shade {
+  background: black;
+  opacity: 0;
+}
+
+.sheet {
+  background: var(--color-bg);
+  transform: translateY(100%);
+}
+
+.loading {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  color: var(--color-muted-readable);
+  transform: translate(-50%, -50%);
+}

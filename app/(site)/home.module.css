@@ -1,9 +1,62 @@
 .wave {
-  --wave-control-inset: 1.5rem;
   position: relative;
   isolation: isolate;
   width: 100vw;
   height: clamp(10rem, 26vw, 20rem);
   margin-block-start: 4rem;
   margin-inline: calc((100% - 100vw) / 2);
+}
+
+.footer {
+  container-type: inline-size;
+  margin-block-start: calc(4 * var(--spacing));
+}
+
+.contactLink {
+  display: block;
+  color: var(--color-fg);
+  font-size: 20cqi;
+  font-weight: 600;
+  line-height: 1;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.contactLabel {
+  display: inline-block;
+  font-kerning: normal;
+  transform: translateX(var(--label-shift, 0px)) scaleX(var(--label-scale, 1));
+}
+
+.footerNav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(4 * var(--spacing));
+  margin-block-start: calc(8 * var(--spacing));
+}
+
+.footerHeading {
+  margin-block-end: calc(3 * var(--spacing));
+  font-weight: 600;
+}
+
+.footerLinks {
+  display: grid;
+  gap: calc(2 * var(--spacing));
+}
+
+.footerLinks a,
+.copyright {
+  color: var(--color-muted-readable);
+}
+
+.footerLinks a:hover {
+  color: var(--color-fg);
+}
+
+.copyright {
+  margin-block-start: calc(8 * var(--spacing));
+  padding-block-start: calc(4 * var(--spacing));
+  border-block-start: 1px solid var(--color-line);
 }

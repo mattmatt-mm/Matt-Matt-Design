@@ -14,7 +14,7 @@ const shapes = [
   { horizon: 1, dna: 0 },
 ] as const;
 
-export function HeroWave({ label = "hero animation" }: { label?: string }) {
+export function HeroWave({ showPlaybackControl = true }: { showPlaybackControl?: boolean }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const toggleRef = useRef<(() => void) | null>(null);
   const [controllable, setControllable] = useState(false);
@@ -98,7 +98,7 @@ export function HeroWave({ label = "hero animation" }: { label?: string }) {
     }
 
     function syncMotion() {
-      setControllable(!reducedMotion.matches && !contextLost);
+      setControllable(showPlaybackControl && !reducedMotion.matches && !contextLost);
       paint();
       syncAnimation();
     }
@@ -158,7 +158,7 @@ export function HeroWave({ label = "hero animation" }: { label?: string }) {
       colorPreference.removeEventListener("change", syncTheme);
       renderer.dispose();
     };
-  }, []);
+  }, [showPlaybackControl]);
 
   const Icon = paused ? Play : Pause;
 
@@ -169,7 +169,7 @@ export function HeroWave({ label = "hero animation" }: { label?: string }) {
         <button
           className={styles.toggle}
           type="button"
-          aria-label={`${paused ? "Play" : "Pause"} ${label}`}
+          aria-label={`${paused ? "Play" : "Pause"} hero animation`}
           onClick={() => toggleRef.current?.()}
         >
           <Icon size={16} aria-hidden="true" />

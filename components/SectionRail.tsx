@@ -38,7 +38,7 @@ export function SectionRail() {
         media = active
           ? [
               ...active.querySelectorAll<HTMLElement>(
-                ".prose img, .prose .video-player, .prose .lottie-sequence",
+                ".writing-cover, .prose img, .prose .video-player, .prose .lottie-sequence, .prose .isd-dot-hero",
               ),
             ]
           : [];

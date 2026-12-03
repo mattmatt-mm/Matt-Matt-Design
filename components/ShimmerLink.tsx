@@ -1,7 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { SunsetShimmer } from "@/components/effects/SunsetShimmer";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { type ComponentPropsWithRef, type Ref, useCallback, useEffect, useRef, useState } from "react";
 
 /** Set once the intro links have greeted a visitor, so they only ever do it once. */
 const FIRST_VISIT_KEY = "mmd:intro-shimmer-seen";
@@ -38,15 +39,23 @@ function reducedMotion(): boolean {
 }
 
 /**
- * An intro link that a sunset gradient sweeps across — once when a visitor
- * first lands on the site, and again for as long as the pointer rests on it.
+ * A link that a sunset gradient sweeps across while the pointer rests on it.
+ * The intro links also play one sweep on a visitor's first landing.
  */
 export function ShimmerLink({
   href,
   children,
+  className,
+  ref,
+  labelProps,
+  playOnFirstVisit = true,
 }: {
   href: string;
   children: string;
+  className?: string;
+  ref?: Ref<HTMLAnchorElement>;
+  labelProps?: Pick<ComponentPropsWithRef<"span">, "className" | "ref">;
+  playOnFirstVisit?: boolean;
 }) {
   const [sweeping, setSweeping] = useState(false);
   const sweepingNow = useRef(false);
@@ -76,33 +85,32 @@ export function ShimmerLink({
   }, []);
 
   useEffect(() => {
-    if (!reducedMotion() && isFirstVisit()) {
+    if (playOnFirstVisit && !reducedMotion() && isFirstVisit()) {
       start();
       stop(); // one sweep, then plain text for good
     }
     return () => clearTimeout(stopTimer.current);
-  }, [start, stop]);
+  }, [playOnFirstVisit, start, stop]);
 
   const enter = () => {
     if (!reducedMotion()) start();
   };
 
+  const Anchor = /^\/(?![/\\])/.test(href) ? Link : "a";
+  const label = sweeping ? (
+    <SunsetShimmer pauseBetween={PAUSE_BETWEEN_MS}>{children}</SunsetShimmer>
+  ) : children;
+
   return (
-    <a
+    <Anchor
+      ref={ref}
       href={href}
+      className={className}
       onPointerEnter={enter}
       onPointerLeave={stop}
       onPointerCancel={stop}
     >
-      {sweeping ? (
-        /* The shared wrapper keeps the link and AI thinking palettes aligned.
-           It also renders inline so the link underline remains visible. */
-        <SunsetShimmer pauseBetween={PAUSE_BETWEEN_MS}>
-          {children}
-        </SunsetShimmer>
-      ) : (
-        children
-      )}
-    </a>
+      {labelProps ? <span {...labelProps}>{label}</span> : label}
+    </Anchor>
   );
 }

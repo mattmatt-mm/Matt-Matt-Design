@@ -4,6 +4,7 @@ lang: en
 publishedAt: 2026-12-03
 draft: false
 summary: I tried wide gaps, hover triggers, and a short ease-out before finding a table of contents that follows the mouse.
+cover: '/images/writing/designing-the-section-rail.png'
 ---
 On the [HKUST AIS case study](/work/hkust-ais), I wanted readers to see where they were without a long list of headings beside the work. The rail starts as a stack of short lines. The longer line marks the section you’re reading.
 
@@ -40,4 +41,6 @@ const reveal = approach === 1;
 
 The preview follows the pointer up to half the full spread. Once both distances reach the boundary, the lines spread the rest of the way, overshoot slightly, and fade into the headings. The links stay open until the pointer leaves.
 
-Tabbing into the rail or tapping it opens the headings directly. With reduced motion, they appear without the stretch or blur. The [Section rail component](/components/section-rail) has the same interaction and the source code.
+Tabbing into the rail or tapping it opens the headings directly. With reduced motion, they appear without the stretch or blur. Try the interaction and see the source code on the component page.
+
+{% component-card slug="section-rail" /%}

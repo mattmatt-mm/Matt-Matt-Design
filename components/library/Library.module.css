@@ -4,8 +4,6 @@
   padding-block: 60px 128px;
 }
 
-.detail { width: min(960px, 100% - 48px); }
-
 .header {
   display: flex;
   justify-content: space-between;
@@ -48,19 +46,10 @@
 }
 
 .caption {
-  display: grid;
-  gap: 4px;
   margin-top: 12px;
 }
-.captionTop {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  align-items: baseline;
-}
-.category, .caption p, .instruction, .spec p { color: var(--color-muted-readable); }
-.category { font-size: 12px; white-space: nowrap; }
-.tile:hover .caption h2 { opacity: 0.65; }
+.instruction, .spec p { color: var(--color-muted-readable); }
+.tile:hover .caption { opacity: 0.65; }
 
 .noteThumb {
   width: 67%;
@@ -332,7 +321,7 @@
 .spec {
   display: grid;
   gap: 12px;
-  max-width: 640px;
+  max-width: var(--container-column);
   margin-top: 32px;
 }
 .sourceSpec { max-width: none; }

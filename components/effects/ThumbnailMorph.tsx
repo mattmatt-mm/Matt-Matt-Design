@@ -4,18 +4,8 @@ import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 
 /**
- * Opening a case study from the home gallery morphs the card's picture into
- * the case study's thumbnail — the image set before its first `##` heading.
- * The browser's View Transitions API does the travel: the card is captured,
- * the route changes, and once the thumbnail is on screen and decoded the two
- * are paired under one name. A case study that opens on a video or Lottie
- * has no image to land on and simply navigates. No API, reduced motion, or a
- * modified click (new tab, new window) also navigate as normal.
- * See doc/thumbnail-morph-plan.md.
- *
- * A Fun tile (`data-morph="fun:<slug>"`) travels the same way into its
- * piece's page, where it lands on the picture or the looping video
- * (doc/fun-tab-plan.md).
+ * A Fun tile travels into the picture or looping video on its piece's page.
+ * The View Transitions API pairs the source and destination after navigation.
  */
 
 const NAME = "case-thumb";
@@ -24,15 +14,8 @@ const WAIT_MS = 1500;
 
 /** The page's landing element once it has rendered, null if it has none. */
 function landingOf(key: string): HTMLElement | null | undefined {
-  if (key.startsWith("fun:")) {
-    const hero = document.querySelector(`[data-fun-hero="${CSS.escape(key.slice(4))}"]`);
-    return hero ? hero.querySelector<HTMLElement>("img, video") : undefined;
-  }
-  const entry = document.querySelector(`[data-chain-entry="${CSS.escape(key)}"]`);
-  // The first image before the entry's first section heading.
-  return entry
-    ? entry.querySelector<HTMLImageElement>(".prose > :not(h2 ~ *) img")
-    : undefined;
+  const hero = document.querySelector(`[data-fun-hero="${CSS.escape(key)}"]`);
+  return hero ? hero.querySelector<HTMLElement>("img, video") : undefined;
 }
 
 // Rendering is paused while the transition waits for the new page, so no
@@ -71,11 +54,10 @@ export function ThumbnailMorph() {
         return;
       }
       const link = (event.target as Element | null)?.closest<HTMLAnchorElement>(
-        "a[data-morph]",
+        'a[data-morph^="fun:"]',
       );
-      const source = link?.querySelector<HTMLElement>("img, video")
-        ?? link?.closest("[data-morph-card]")?.querySelector<HTMLElement>("img, video");
-      const slug = link?.dataset.morph;
+      const source = link?.querySelector<HTMLElement>("img, video");
+      const slug = link?.dataset.morph?.slice(4);
       if (!link || !source || !slug) return;
 
       // Take the click from next/link, which skips a prevented event.

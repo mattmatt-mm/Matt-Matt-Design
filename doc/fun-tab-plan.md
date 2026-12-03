@@ -17,12 +17,12 @@ the piece, and the dock contracts to the back arrow as on a case study.
 | Question | Answer |
 |---|---|
 | Route and dock spot | `/fun`, third: Home · Writing · Fun · Profile. The bar becomes `4 × 60 + 8 = 248px`; nothing new, `--dock-count` already drives it. |
-| Width | The title, filter row, and grid share `--wide-page-width` with Components. Their left edges align within the centred layout at `min(1200px, 100vw − 48px)`. |
+| Width | The title, filter row, and grid share `--wide-page-width` with Components. Their left edges align within the centred layout at `min(1024px, 100vw − 48px)`. |
 | Intro | None on `/fun` (Matt, 2026-10-23): the page sits outside `(site)` with the Header alone, at the same position as on every tab. |
 | Columns | 3 from 688px, 2 below it. Gap 24px (16px below 688px). |
 | Filters | Text links for **All · 3D · Motion · Illustration**. Active in fg, others muted, 16/21, 16px apart, wrapping on a phone. The grid filters on the client using links such as `/fun?c=3d` and the server ships All. The row appears when at least two categories have pieces. |
 | Item | Title + muted subtitle under the tile (as the Home gallery). Media: an image, or a looping silent video with a still. A set holds **more images**, shown under the main one in the open view. |
-| Order | Newest first by date. |
+| Order | Newest first by date, with optional numbered wall positions. |
 | Hover | The caption dims to 60%; the cursor becomes the dot labelled **View**. Tiles press to 0.98. |
 | Sets | A piece with more images is a **stack** (Matt, 2026-10-23): its next two pictures sit behind the cover, each a step smaller, their top edges peeking 8px and 16px above it. Hover or keyboard focus fans them out, 16px and 5° to either side, on `--ai-open-dur` / `--ai-ease`; the tile lifts above its neighbours while fanned. A stacked tile's cover drops by its peek (8 or 16px), so the gap above it stays a full 24px. Transform only; no transition under reduced motion. The cover stays first in the markup, so the morph carries it. |
 | Click | Always opens the piece's page, `/fun/<slug>`. The tile's picture (or video) travels into the page's hero through the existing thumbnail morph (View Transitions) while the rest cross-fades. The dock contracts to the back arrow, which steps back to the wall or links to `/fun`. Reduced motion: no travel. Matt first approved an overlay, then asked on 2026-10-23 for "a new page and the navigation turn into a back arrow just like in case study". |
@@ -46,9 +46,9 @@ the piece, and the dock contracts to the back arrow as on a case study.
 
 ## Content model — Keystatic `fun`
 
-`content/fun/*.yaml`, newest first.
+`content/fun/*.yaml`, newest first with optional wall positions.
 
-- `title` (slug) · `subtitle` · `categories` (multiselect) · `date`
+- `title` (slug) · `subtitle` · `categories` (multiselect) · `date` · `wallPosition` (optional slot, starting at 1)
 - `image` — the picture, or the video's still (palette, resolution and layout
   all read it) · `video` (optional .mp4, plays silently on the wall) · `alt`
 - `videoHasSound` — uses the shared player on the piece page and starts with
@@ -65,8 +65,8 @@ under ~10MB (H.264 with AAC when the piece has sound).
 
 ## Masonry
 
-Order must read left to right, newest first, so CSS columns (top to bottom)
-are out. Items are dealt to the shortest column using each image's aspect
+Order reads left to right, with explicit wall positions applied to the date
+order. Items are dealt to the shortest column using each image's aspect
 ratio plus a caption allowance, computed on the server for 3 and for 2
 columns. Both layouts are rendered and one is `display: none` at each width,
 so first paint is right without measuring; a hidden copy leaves the

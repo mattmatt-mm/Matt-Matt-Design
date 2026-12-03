@@ -170,6 +170,25 @@ ImageGen edit prompt applied to the generated cover
 Edit the gardener in this cream editorial illustration into a distinct character. Give the gardener closely cropped black hair, no glasses, a longer nose in profile, and a small simple eye mark. Keep the leaning pose, open palm gently supporting the branch, dark short sleeves and apron, the tree and its leaves, scale, central framing, and pressure-sensitive black ink. Keep the background uniformly opaque cream (#F1EDE0), including the open spaces inside the drawing. Maintain the 1200:630 cover proportions and the clear, text-free silhouette.
 ```
 
+### Designing the section rail
+
+[Blush cover](../public/images/writing/designing-the-section-rail.png)
+
+Built-in ImageGen used the brush illustration, character lineup, and lavender Writing cover in that order.
+
+```text
+Create an original editorial Writing cover for “Designing the section rail.” The article is about keeping your place in a long page with a small stack of marks that opens into navigation as you approach it.
+Draw an oblique close-up of a single reader’s hand, in a broad black rolled sleeve, reaching toward the margin of an oversized, gently tilted open book. On the book’s outer edge, show four simple index tabs fanning apart in response to the approaching index finger. One longer black tab in the middle marks the reader’s place. Make the tiny gap between fingertip and tab and the stagger of the tabs clearly readable. Use a bold black spine or book-cover edge to anchor the otherwise open book. Keep the pages blank, with just one or two abstract strokes on the page interiors. Draw the hand with simple, plausible anatomy.
+
+Use the illustrated brush scene in image 1 for the balance of solid black shapes and open space. Use only the illustrated figures in image 2 for hand construction and simplified anatomy. Use the lavender cover in image 3 for line weight, optical scale, and landscape framing. Draw a new composition.
+
+Editorial pen-and-ink drawing with pressure-sensitive contours that swell and taper,
+two or three solid black silhouette shapes, finer facial and hand details, open
+interiors, restrained motion marks, and generous negative space.
+
+Use one flat, opaque blush background (#F3E1E7) and neutral black ink (#111111). Let the same blush ground show through the paper and the hand. Compose for a 1200 × 630 landscape center crop. Fit the entire book, hand, and sleeve silhouette within the central 75% of the width and central 58% of the full frame height so a wide center crop preserves clear margins. Use only black and blush. Leave out text, logos, gradients, paper grain, shadows, and dense hatching.
+```
+
 ## Hermes Task case study spots
 
 The Problem section uses three 960 × 600 transparent WebP masks. The built-in

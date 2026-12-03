@@ -53,6 +53,8 @@
 .projectLink::after {
   position: absolute;
   inset: 0;
+  /* The ripple snapshot can copy Preflight's solid style without its zero width. */
+  border-style: none;
   content: "";
 }
 
@@ -97,11 +99,6 @@
 
 .list .caption {
   padding-block-start: 0;
-}
-
-:is(.wide, .grid) .projectLink:is(:hover, :focus-visible) {
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
 }
 
 @media (max-width: 752px) {
