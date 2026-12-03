@@ -616,7 +616,7 @@ export async function getFunBookPages(slug: string): Promise<FunMedia[]> {
   return piece?.bookPages.flatMap((page) => funMedia(page.image, page.alt) ?? []) ?? [];
 }
 
-/** The Fun tab, newest first. See doc/fun-tab-plan.md. */
+/** The Fun tab, newest first with optional fixed wall positions. */
 export async function getFun(): Promise<FunPiece[]> {
   const [all, experience] = await Promise.all([
     reader.collections.fun.all(),
@@ -629,9 +629,16 @@ export async function getFun(): Promise<FunPiece[]> {
       .map((e) => [e.slug, `/work/${e.slug}`]),
   );
 
-  const sorted = [...all].sort((a, b) =>
+  const byDate = [...all].sort((a, b) =>
     (b.entry.date ?? "").localeCompare(a.entry.date ?? ""),
   );
+  const sorted = byDate.filter(({ entry }) => entry.wallPosition == null);
+  const positioned = byDate.flatMap((piece) =>
+    piece.entry.wallPosition == null ? [] : [{ piece, position: piece.entry.wallPosition }],
+  );
+  positioned.sort((a, b) => a.position - b.position).forEach(({ piece, position }) => {
+    sorted.splice(position - 1, 0, piece);
+  });
 
   return Promise.all(
     sorted.map(async ({ slug, entry }) => {

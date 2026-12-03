@@ -22,8 +22,8 @@ export type GalleryEntry = {
 export type GalleryLayout = "list" | "grid";
 
 const thumbnailSizes = {
-  wide: "(max-width: 520px) calc((100vw - 64px) / 2), (max-width: 752px) calc((100vw - 72px) / 2), (max-width: 1248px) calc((100vw - 80px) / 2), 584px",
-  grid: "(max-width: 688px) calc((100vw - 64px) / 2), 312px",
+  wide: "(max-width: 520px) calc((100vw - 64px) / 2), (max-width: 752px) calc((100vw - 72px) / 2), (min-width: 1072px) 496px, calc((100vw - 80px) / 2)",
+  grid: "(min-width: 1072px) 504px, calc((100vw - 64px) / 2)",
   list: "(max-width: 520px) 80px, 96px",
 };
 
@@ -51,7 +51,6 @@ function ProjectTitle({ entry }: { entry: GalleryEntry }) {
       href={entry.href}
       className={styles.projectLink}
       data-cursor="View project"
-      data-morph={entry.href.split("/").pop()}
     >
       {title}
     </Link>
@@ -60,7 +59,7 @@ function ProjectTitle({ entry }: { entry: GalleryEntry }) {
 
 function Figure({ entry, sizes }: { entry: GalleryEntry; sizes: string }) {
   return (
-    <figure className={styles.card} data-morph-card>
+    <figure className={styles.card}>
       <ThumbnailSquircle>
         {entry.image ? (
           <Image

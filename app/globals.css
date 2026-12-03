@@ -69,10 +69,11 @@
      12 = 48px, 16 = 64px, 24 = 96px, 32 = 128px */
   --spacing: 4px;
 
-  /* Layout — one 640px column on every page. Gutters drop only once the
-     viewport holds the column plus 24px either side, hence 688px. */
-  --container-column: 640px;
-  --breakpoint-column: 688px;
+  /* The Home intro, reading column, and wide layout share the same side gutters. */
+  --container-home-intro: 500px;
+  --container-column: 800px;
+  --container-wide: 1024px;
+  --breakpoint-fun: 688px;
 
   /* Squircle clip paths preserve the surface geometry. Outer elevation uses a
      filter drop shadow so it remains visible beyond the clipped geometry. */
@@ -364,6 +365,14 @@
       opacity var(--ai-open-dur) var(--ai-ease),
       transform var(--ai-open-dur) var(--ai-ease),
       filter var(--ai-open-dur) var(--ai-ease);
+  }
+
+  /* Keep these surfaces borderless in the ripple snapshot, which can drop
+     Preflight's zero border width while retaining its solid border style. */
+  .site-dock::before,
+  .site-dock-pill::before,
+  .site-dock-pill::after {
+    border-style: none;
   }
 
   /* Keep the shadow filter on the bar so it leaves room for the pill to pull
@@ -1583,13 +1592,20 @@
     pointer-events: none;
   }
 
+  .site-column,
+  .walkthrough-splash-column {
+    width: min(var(--container-column), 100% - 48px);
+    margin-inline: auto;
+  }
+
+  .site-column:has(> :is(#portfolio-home, .writing-index)) {
+    width: min(var(--container-wide), 100% - 48px);
+  }
+
   /* Match Column so the eyebrow and title start above their landing spots. */
   .walkthrough-splash-column {
     position: relative;
-    width: 100%;
-    max-width: var(--container-column);
-    margin: 0 auto;
-    padding: calc(var(--spacing) * 15) calc(var(--spacing) * 6) 0;
+    padding-block-start: calc(var(--spacing) * 15);
     color: var(--color-fg);
   }
 
@@ -1603,12 +1619,6 @@
     margin: 0;
     white-space: pre;
     pointer-events: none;
-  }
-
-  @media (min-width: 688px) {
-    .walkthrough-splash-column {
-      padding-inline: 0;
-    }
   }
 
   @media (max-width: 399px) {
@@ -1655,7 +1665,7 @@
 @layer base {
   :root {
     color-scheme: light;
-    --wide-page-width: min(1200px, 100vw - 48px);
+    --wide-page-width: min(var(--container-wide), 100vw - 48px);
 
     @variant site-dark {
       color-scheme: dark;
@@ -1708,7 +1718,8 @@
     --font-sans: var(--font-site-helvetica);
   }
 
-  html[data-portfolio-launch] {
+  html[data-portfolio-launch],
+  html[data-detail-transition="cover"] {
     overflow: hidden;
   }
 
@@ -1725,7 +1736,8 @@
     min-height: 100dvh;
   }
 
-  a {
+  a,
+  .text-link-label {
     text-decoration: underline;
     text-underline-offset: 2px;
     text-decoration-color: var(--color-line);
@@ -1735,7 +1747,8 @@
       opacity 120ms ease-out;
   }
 
-  a:hover {
+  a:hover,
+  a:is(:hover, :focus-visible) .text-link-label {
     text-decoration-color: var(--color-fg);
   }
 
@@ -1913,16 +1926,6 @@
     margin-block: 48px;
   }
 
-  /* Case-study and post imagery. A thumbnail — anything set before the first
-     section heading — opens the piece at up to 840px, centred on the 640px
-     measure; images, video and animation inside a section sit at the text's
-     own 640px. Matt set both on 2026-10-17. Symmetric negative margins rather
-     than a transform: the lens capture measures the real box, and a
-     translated one would be drawn twice-shifted. */
-  .prose {
-    --prose-lead-width: min(840px, 100vw - 48px);
-  }
-
   .prose img {
     display: block;
     width: 100%;
@@ -1937,13 +1940,20 @@
     text-align: center;
   }
 
-  .prose > :not(h2 ~ *):is(p:has(> img), .video-player, .recording, .lottie-sequence, .isd-dot-hero) {
-    width: var(--prose-lead-width);
-    margin-inline: calc((100% - var(--prose-lead-width)) / 2);
+  /* Symmetric margins center the 1024px opening media on the reading column
+     and give the scroll lens the real box to capture. */
+  .prose > :not(h2 ~ *):is(p:has(> img), .video-player, .recording, .lottie-sequence, .isd-dot-hero),
+  .writing-cover,
+  .isd-review-stage {
+    width: var(--wide-page-width);
+    margin-inline: calc((100% - var(--wide-page-width)) / 2);
   }
 
-  /* Opening a case study from the home gallery: the card's picture travels
-     into the thumbnail while the rest of the page cross-fades
+  .writing-cover {
+    max-width: none;
+  }
+
+  /* Opening a Fun piece: the tile travels into the picture while the rest of the page cross-fades
      (components/effects/ThumbnailMorph.tsx). Same clock as the image zoom. */
   ::view-transition-group(case-thumb) {
     animation-duration: var(--ai-open-dur);
@@ -2370,7 +2380,6 @@
 
   .home-overview-comments:where(:hover, :focus-visible) {
     color: var(--color-fg);
-    text-decoration: underline;
   }
 
   .home-overview-avatars {
@@ -2432,6 +2441,18 @@
     text-align: center;
     text-decoration: none;
     cursor: pointer;
+  }
+
+  @media (min-width: 640px) {
+    .home-feed-actions {
+      display: flex;
+      flex-wrap: wrap;
+      width: fit-content;
+    }
+
+    .home-feed-actions .home-feed-action {
+      padding-inline: 24px;
+    }
   }
 
   .home-feed-action:not(.home-feed-primary):hover {
@@ -2866,11 +2887,6 @@
     background: var(--color-isd-cream);
   }
 
-  .isd-review-stage {
-    width: min(840px, 100vw - 48px);
-    margin-inline: calc((100% - min(840px, 100vw - 48px)) / 2);
-  }
-
   .isd-review-controls,
   .isd-review-beats {
     display: flex;
@@ -3065,8 +3081,7 @@
     }
   }
 
-  /* Below 688px the column is the full screen width, so the elapsed time
-     goes and the remaining time carries the clock alone. */
+  /* On smaller screens, the remaining time carries the clock alone. */
   @media (max-width: 687px) {
     .video-player-time:first-of-type {
       display: none;
@@ -3206,8 +3221,8 @@
     display: none;
   }
 
-  /* The 160px rail clears the reading column at desktop widths. */
-  @media (min-width: 1104px) {
+  /* Leave 48px between the 160px rail and the reading column. */
+  @media (min-width: 1264px) {
     .section-rail-fixed {
       display: grid;
       position: fixed;
@@ -3244,6 +3259,10 @@
     opacity: 1;
     filter: blur(0);
     transition-delay: 0s;
+  }
+
+  html[data-detail-transition="cover"] .view-cursor {
+    visibility: hidden;
   }
 
   .view-cursor-label {

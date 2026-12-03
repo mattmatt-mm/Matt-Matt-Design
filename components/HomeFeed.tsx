@@ -41,7 +41,7 @@ function FeedView({
 
   return (
     <>
-      <div className="home-feed-actions">
+      <div className="home-feed-actions max-w-column">
         <button
           type="button"
           className="home-feed-action press-shrink"

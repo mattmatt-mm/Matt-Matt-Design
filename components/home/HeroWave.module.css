@@ -11,7 +11,7 @@
 .toggle {
   position: absolute;
   inset-block-end: 0;
-  inset-inline-end: var(--wave-control-inset, 0px);
+  inset-inline-end: 0;
   display: grid;
   width: 2.75rem;
   height: 2.75rem;

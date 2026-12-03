@@ -137,7 +137,8 @@ not decorative borders and should remain where required.
 - The bottom navigation is icon-only. Each tab is 60×40px inside one parent
   surface with a uniform 4px padding, making the bar 48px tall and
   `count × 60 + 8` wide. No visible caption sits under the icon; the label lives
-  in an `sr-only` span so the tab still announces itself.
+  in an `sr-only` span so the tab still announces itself. Both dock layouts use
+  Phosphor HouseSimple for Home.
 - Switching dock tabs shows the destination as soon as it is ready.
 - On detail pages and Browse subpages, the dock contracts into a capsule with
   Back on the left and Home on the right, beside the AI trigger. Each control
@@ -278,8 +279,8 @@ not decorative borders and should remain where required.
   8px on each side of the 1px divider to give the logos room. Writing leaves
   4px on each side. Hover and keyboard focus send a color pulse along the
   existing divider.
-- The V2 header and homepage use the same width as V1 Fun and Components,
-  capped at 1200px with at least 24px viewport gutters. Home, Writing, Fun,
+- The V2 header, both homepages, Fun, and Components use a 1024px measure
+  with at least 24px viewport gutters. Home, Writing, Fun,
   and Browse use the icon tabs. Subpages use a breadcrumb as the page heading.
   In either layout, the signature is centered and Let’s Work sits at the right.
   The V2 AI trigger sits at the bottom center, aligned with the open panel.
@@ -288,6 +289,12 @@ not decorative borders and should remain where required.
   faces and 2px outer padding, with 16px icons. Grid opens by default.
   List matches the Writing index’s 16px row padding and responsive gap
   between thumbnails and text.
+- On the original homepage, the wave plays without a visible pause control
+  and holds still when reduced motion is enabled. Below it, Let’s Work scales
+  until the visible letters line up with both edges of the homepage’s 1024px
+  content column. It opens `/lets-work`. The Explore and Connect footer columns
+  sit below it with title-case headings, followed by a hairline and copyright
+  line.
 - Gallery thumbnails use the brand or project name as the heading. Project
   Melo, Kedonia, and Neardeal link their leads’ names to individual testimonials.
 - Use exactly 8px between companion surfaces, including response/form and
@@ -319,10 +326,13 @@ not decorative borders and should remain where required.
   drop shadow goes on a wrapper (`AiLift`), since its own clip path trims a
   filter. Do not add an AI accent color.
 - Secondary copy and placeholders use the existing muted grays.
-- The Writing index presents each post with its publication date, a one-line
-  bold 18px heading, and a gray preview of up to two lines. A soft full-width
-  hairline sits below each post. An available cover sits beside the preview on
-  wide screens and above the date on narrow screens. The whole row is one link.
+- Writing aligns its heading, the newest post’s cover, and the grid of other
+  posts to the 1024px column. The featured date, title, and summary keep
+  a narrower measure. Each post card has one link.
+- Standalone text and inline links use a subtle underline, including the
+  homepage testimonial and contact links and the return links in case studies
+  and posts. Project, Writing, and component card titles and the large
+  Let’s Work link stay unadorned.
 - Interface copy is compact, plain, sentence case, and specific.
 - The AI speaks about Matt in the third person.
 - Do not publish model, token, word, turn, quota, or chat-limit rules in the UI.
@@ -391,6 +401,9 @@ not decorative borders and should remain where required.
 - Case studies run on into each other, and so do writing posts. The end of one keeps scrolling into the
   next in list order, wrapping round. Matt asked for this on 2026-10-16. Never
   swap pages and reset the scroll to fake it; that cuts touch momentum.
+- Opening a Writing or case-study link dims the current page and wipes upward
+  into the next one. The loading cue fades out with the cover as the title,
+  images, and body fade in from a slight blur in reading order.
 - Between two case studies sits a gate, 128px below the previous case
   study with no hairline above it: a sticky muted "Next", the title, and a 1px progress line. The title holds for a screen of
   scrolling, drifting 48px while the line fills, then scrolls on with the
@@ -422,6 +435,7 @@ not decorative borders and should remain where required.
   the full width of its frame.
 - Thinking and the intro's LinkedIn, Github, and email links share the same
   sunset shimmer palette. State-specific pause timing may differ.
+- The large Let’s Work link uses the intro links’ sunset shimmer on hover.
 - Let a response surface grow with its full text. Do not crop it, cap its visual
   height, or add internal answer scrolling; the 100-word product limit is the
   response bound.
@@ -467,11 +481,16 @@ not decorative borders and should remain where required.
 Matt asked for these on 2026-10-17, taking the structure of a reference
 portfolio but not its look. See `doc/reading-width-rail-cursor-stats-plan.md`.
 
-- The default reading column is 640px wide. Hierarchy still comes from colour and
-  position; the wider measure is not permission for larger type.
-- A case study opens with a thumbnail up to 840px (whatever sits before the
-  first section heading); imagery inside a section stays at the text's 640px.
-- Writing posts show their cover below the title at the reading column width.
+- Writing and case-study text and Browse use an 800px
+  reading column. Hierarchy comes from colour and position at the existing type sizes.
+- On phones, the featured Writing title uses the same 18px bold style as
+  the titles in the post grid. From 640px, it uses the 32px page title style.
+- Home's intro uses a 500px maximum width and balanced line breaks.
+  The intro and actions align with the gallery's left edge. The action
+  buttons fit their labels with 24px padding on each side on desktop and share
+  the available width on mobile.
+- A case study's opening media and a Writing post's cover can reach 1024px.
+  Media inside a section follows the 800px reading width.
 - Motion exported from Matt's own tools (Lottie) plays as he made it, in his
   order, inside the site's frame — no added chrome around it.
 - V1 and V2 detail pages show thin lines on the left at an 8px pitch. The
@@ -570,7 +589,7 @@ portfolio but not its look. See `doc/reading-width-rail-cursor-stats-plan.md`.
   `doc/profile-comments-plan.md`.
 
 - Fun (Matt, 2026-10-23, after a hackathon portfolio grid and a file
-  inspector view of one poster): side work as a masonry wall up to 1200px wide,
+  inspector view of one poster): side work as a masonry wall up to 1024px wide,
   with three columns on desktop and two on a phone. The title and filters align with
   the gallery's left edge, as on Components. All, 3D, Motion, and Illustration
   are text links with the active filter in fg. Incipe Board pre-order appears
@@ -584,8 +603,9 @@ portfolio but not its look. See `doc/reading-width-rail-cursor-stats-plan.md`.
   out to either side under the pointer — the one place a wall picture moves
   on hover, because Matt asked for it to reveal more of the set. See
   `doc/fun-tab-plan.md`.
-- The Components catalog shares the Fun wall’s 1200px maximum width and
-  24px minimum side gutters.
+- The Components catalog shares the Fun wall’s 1024px maximum width and
+  24px minimum side gutters. Each tile pairs the preview with the component
+  name.
 - Video tiles in Fun play muted. Detail videos with a soundtrack start with
   sound when the browser allows autoplay. A **Play with sound** button starts
   playback when autoplay is blocked or reduced motion is enabled. Detail

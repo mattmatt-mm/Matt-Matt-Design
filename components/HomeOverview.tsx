@@ -20,7 +20,7 @@ export function HomeOverview({ comments }: { comments: Comment[] }) {
   }
 
   return (
-    <section className="home-overview" aria-label="Portfolio overview">
+    <section className="home-overview max-w-column" aria-label="Portfolio overview">
       <div className="home-overview-meta">
         <span>
           <MapPin size={16} aria-hidden="true" />
@@ -56,7 +56,7 @@ export function HomeOverview({ comments }: { comments: Comment[] }) {
               ))}
             </span>
           ) : null}
-          <span>
+          <span className="text-link-label">
             {featured.length > 0 ? `Words from ${names.format(authors)}` : "Read comments"}
           </span>
         </Link>

@@ -9,6 +9,8 @@ import { ThumbnailSquircle } from "@/components/SiteSquircle";
 import type { FunPiece } from "@/lib/content";
 import { FUN_CATEGORIES, type FunCategory } from "@/lib/fun-categories";
 
+const tileSizes = "(min-width: 1072px) 326px, (min-width: 688px) calc((100vw - 96px) / 3), calc(50vw - 32px)";
+
 /**
  * How tall a caption is, as a share of the column's width: two 21px lines
  * and the 12px above them, plus the gap to the next tile. Only used to deal
@@ -73,7 +75,7 @@ function Tile({ piece }: { piece: FunPiece }) {
                 alt={image.alt}
                 width={image.width}
                 height={image.height}
-                sizes="(min-width: 1248px) 384px, (min-width: 688px) 33vw, calc(50vw - 32px)"
+                sizes={tileSizes}
                 className="block h-auto w-full"
               />
             ) : (
@@ -86,7 +88,7 @@ function Tile({ piece }: { piece: FunPiece }) {
                 src={m.src}
                 alt=""
                 fill
-                sizes="(min-width: 1248px) 384px, (min-width: 688px) 33vw, calc(50vw - 32px)"
+                sizes={tileSizes}
                 className="fun-stack-card h-full w-full"
                 data-depth={i + 1}
               />
@@ -125,7 +127,7 @@ function Wall({
 
   const columns = (sets: FunPiece[][]) =>
     sets.map((column, i) => (
-      <div key={i} className="flex min-w-0 flex-1 flex-col gap-4 column:gap-6">
+      <div key={i} className="flex min-w-0 flex-1 flex-col gap-4 fun:gap-6">
         {column.map((piece) => (
           <Tile key={piece.slug} piece={piece} />
         ))}
@@ -160,8 +162,8 @@ function Wall({
           {/* Both layouts are sent and one is display: none at each width, so
               the first paint is already right. A hidden copy is out of the
               accessibility tree and its lazy images never load. */}
-          <div className="hidden gap-6 column:flex">{columns(three)}</div>
-          <div className="flex gap-4 column:hidden">{columns(two)}</div>
+          <div className="hidden gap-6 fun:flex">{columns(three)}</div>
+          <div className="flex gap-4 fun:hidden">{columns(two)}</div>
         </>
       )}
     </>

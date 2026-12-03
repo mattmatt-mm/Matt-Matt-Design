@@ -70,7 +70,7 @@ export default async function WorkPage({ params }: Props) {
       <CaseStudyChain studies={tour} />
 
       <p className="mt-15">
-        <Link href={profilePath} className="text-muted hover:text-fg no-underline">
+        <Link href={profilePath} className="text-muted-readable hover:text-fg">
           Back to {profileTitle}
         </Link>
       </p>

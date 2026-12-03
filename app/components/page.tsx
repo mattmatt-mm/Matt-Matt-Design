@@ -52,23 +52,14 @@ export default function ComponentsPage() {
     <main className={styles.layout}>
       <JsonLd data={componentCatalogSchema()} />
       <header className={styles.header}>
-        <div>
-          <h1 data-page-heading className="text-title">Components</h1>
-          <p>{componentLibraryDescription}</p>
-        </div>
+        <h1 data-page-heading className="text-title">Components</h1>
       </header>
       <ul className={styles.grid} role="list">
-        {componentCatalog.map(({ slug, title, group, description }) => (
+        {componentCatalog.map(({ slug, title }) => (
           <li key={slug}>
             <Link href={`${componentsPath}/${slug}`} prefetch={false} className={`${styles.tile} press-shrink`}>
               <SiteSquircle className={styles.tilePicture} aria-hidden="true"><ModuleStill slug={slug} /></SiteSquircle>
-              <div className={styles.caption}>
-                <div className={styles.captionTop}>
-                  <h2 className="text-section font-bold">{title}</h2>
-                  <span className={styles.category}>{group}</span>
-                </div>
-                <p>{description}</p>
-              </div>
+              <h2 className={`${styles.caption} text-section font-bold`}>{title}</h2>
             </Link>
           </li>
         ))}

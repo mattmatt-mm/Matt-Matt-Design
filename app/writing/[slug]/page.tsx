@@ -95,9 +95,9 @@ export default async function WritingPost({ params }: Props) {
                     <Image
                       {...post.coverImage}
                       alt=""
-                      sizes="(min-width: 688px) 640px, calc(100vw - 48px)"
+                      sizes="(min-width: 1072px) 1024px, calc(100vw - 48px)"
                       priority={i === 0}
-                      className="mb-6 block h-auto w-full cursor-zoom-in focus-visible:-outline-offset-4"
+                      className="writing-cover mb-6 block h-auto cursor-zoom-in focus-visible:-outline-offset-4"
                       data-zoom=""
                       data-cursor="Zoom"
                       role="button"
@@ -114,7 +114,7 @@ export default async function WritingPost({ params }: Props) {
       </DetailChain>
 
       <p className="mt-15">
-        <Link href="/writing" className="text-muted hover:text-fg no-underline">
+        <Link href="/writing" className="text-muted-readable hover:text-fg">
           Back to Writing
         </Link>
       </p>

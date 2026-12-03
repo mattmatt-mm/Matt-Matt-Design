@@ -2,7 +2,7 @@
 
 import { ArrowLeft } from "@phosphor-icons/react/dist/ssr/ArrowLeft";
 import { MagnifyingGlass } from "@phosphor-icons/react/dist/ssr/MagnifyingGlass";
-import { House } from "@phosphor-icons/react/dist/ssr/House";
+import { HouseSimple } from "@phosphor-icons/react/dist/ssr/HouseSimple";
 import { PenNib } from "@phosphor-icons/react/dist/ssr/PenNib";
 import { Sparkle } from "@phosphor-icons/react/dist/ssr/Sparkle";
 import { X } from "@phosphor-icons/react/dist/ssr/X";
@@ -26,7 +26,7 @@ import { letsWorkPath, profilePath, profileTitle } from "@/lib/site";
 import { isV2Path } from "@/lib/site-version";
 
 const tabs = [
-  { href: "/", label: "Home", icon: House },
+  { href: "/", label: "Home", icon: HouseSimple },
   { href: "/writing", label: "Writing", icon: PenNib },
   { href: "/fun", label: "Fun", icon: Sparkle },
   { href: "/browse", label: "Browse", icon: MagnifyingGlass },
@@ -180,7 +180,7 @@ export function AiDock({
               </Link>
               {!walkthrough && (
                 <Link href="/" className="site-dock-compact-control press-shrink" onClick={tap}>
-                  <span className="site-dock-icon" aria-hidden="true"><House size={20} /></span>
+                  <span className="site-dock-icon" aria-hidden="true"><HouseSimple size={20} /></span>
                   <span className="sr-only">Home</span>
                 </Link>
               )}

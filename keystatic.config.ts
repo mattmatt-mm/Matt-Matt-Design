@@ -1,5 +1,6 @@
 import { config, fields, collection, singleton } from "@keystatic/core";
 import { block, repeating, wrapper } from "@keystatic/core/content-components";
+import { componentCatalog } from "./lib/component-library";
 import { DISCIPLINES } from "./lib/disciplines";
 import { FUN_CATEGORIES } from "./lib/fun-categories";
 import { INTERFACE_DEMOS } from "./lib/interface-demos";
@@ -550,8 +551,13 @@ export default config({
         }),
         date: fields.date({
           label: "Date",
-          description: "Newest first. Shown when the piece is open.",
+          description: "Shown when the piece is open. Items without a wall position are sorted newest first.",
           validation: { isRequired: true },
+        }),
+        wallPosition: fields.integer({
+          label: "Fun wall position",
+          description: "Optional. Use 1 for the first slot, 2 for the second, and so on.",
+          validation: { min: 1 },
         }),
         image: fields.image({
           label: "Image",
@@ -733,6 +739,17 @@ export default config({
           components: {
             ...statsComponents,
             ...explainerComponents,
+            "component-card": block({
+              label: "Component card",
+              description: "Link to a page in the component library.",
+              schema: {
+                slug: fields.select({
+                  label: "Component",
+                  options: componentCatalog.map(({ slug, title }) => ({ label: title, value: slug })),
+                  defaultValue: "section-rail",
+                }),
+              },
+            }),
             "media-figure": wrapper({
               label: "Media figure",
               description: "Group an image or image pair with its caption.",

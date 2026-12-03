@@ -8,10 +8,12 @@ import Markdoc, {
   type RenderableTreeNodes,
 } from "@markdoc/markdoc";
 import { INTERFACE_DEMOS } from "@/lib/interface-demos";
+import { componentCatalog } from "@/lib/component-library";
 import { Demo } from "./Demo";
 import { Flow, Flows } from "./Flows";
 import { InterfaceDemo } from "./InterfaceDemo";
 import { IsdDotHero } from "./isd/IsdDotHero";
+import { ComponentCard } from "./library/ComponentCard";
 import { LottieSequence } from "./LottieSequence";
 import { Notes } from "./Notes";
 import { POINT_FIGURES } from "./PointFigure";
@@ -161,6 +163,13 @@ const config = {
     },
   },
   tags: {
+    "component-card": {
+      render: "ComponentCard",
+      selfClosing: true,
+      attributes: {
+        slug: { type: String, required: true, matches: componentCatalog.map(({ slug }) => slug) },
+      },
+    },
     "rail-boundary": {
       selfClosing: true,
       attributes: {
@@ -311,6 +320,7 @@ const config = {
 };
 
 const components = {
+  ComponentCard,
   Demo,
   Flow,
   Flows,
