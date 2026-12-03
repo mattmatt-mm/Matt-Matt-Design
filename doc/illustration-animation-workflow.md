@@ -178,8 +178,8 @@ implementation. The source GIF still contains light interiors; the rendering
 filter removes them. A raw GIF preview does not show the final themed result.
 
 The animated raster does not use `Engraving.tsx`, whose CSS mask is designed
-for single-colour SVG ornaments. The 404 now says “Nothing here. Yet.”;
-remove obsolete subject-specific copy when replacing another illustration.
+for single-colour SVG ornaments. The 404 places the oak at the viewport center
+above the “Welcome Home, Son” link.
 
 ## 6. Validate and record the result
 

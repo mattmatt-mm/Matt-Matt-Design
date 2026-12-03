@@ -13,7 +13,7 @@ export default async function BrowsePage() {
 
   return (
     <main className="browse-page">
-      <h1 className="text-title">Browse</h1>
+      <h1 data-page-heading className="text-title">Browse</h1>
       <PortfolioBrowse entries={entries} />
     </main>
   );

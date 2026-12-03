@@ -7,7 +7,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import keystaticConfig from "@/keystatic.config";
 import type { Row } from "@/components/RowList";
-import type { GalleryEntry } from "@/components/GalleryList";
+import type { GalleryEntry } from "@/components/home/PreviewGallery";
 import type { Discipline } from "@/lib/disciplines";
 import type { FunCategory } from "@/lib/fun-categories";
 import { componentCatalog, componentsPath } from "@/lib/component-library";
@@ -171,6 +171,7 @@ export async function getExperience(): Promise<Row[]> {
     .sort((a, b) => (b.entry.order ?? 0) - (a.entry.order ?? 0));
 
   return sorted.map((e) => ({
+    slug: e.slug,
     group: e.entry.label ?? "",
     title: e.entry.profileTitle?.trim() || e.entry.title,
     href: e.entry.externalUrl
@@ -210,17 +211,24 @@ function measure(publicPath: string): { width: number; height: number } {
   return { width: 500, height: 300 };
 }
 
-export async function getGallery(): Promise<GalleryEntry[]> {
-  const [all, experience] = await Promise.all([
+export async function getGallery(order: "date" | "home" = "date"): Promise<GalleryEntry[]> {
+  const [all, experience, comments] = await Promise.all([
     reader.collections.gallery.all(),
     reader.collections.experience.all(),
+    getComments(),
   ]);
 
   const projectBySlug = new Map(experience.map((e) => [e.slug, e.entry]));
+  const leadsBySlug = new Map(comments.map(({ slug, name }) => [slug, { slug, name }]));
 
-  const sorted = [...all].sort((a, b) =>
-    (b.entry.date ?? "").localeCompare(a.entry.date ?? ""),
-  );
+  const sorted = [...all].sort((a, b) => {
+    if (order === "home") {
+      const aRank = a.entry.homeOrder ?? Number.MAX_SAFE_INTEGER;
+      const bRank = b.entry.homeOrder ?? Number.MAX_SAFE_INTEGER;
+      if (aRank !== bRank) return aRank - bRank;
+    }
+    return (b.entry.date ?? "").localeCompare(a.entry.date ?? "");
+  });
 
   return sorted.map(({ slug, entry }) => {
     const project = entry.project ? projectBySlug.get(entry.project) : undefined;
@@ -231,6 +239,7 @@ export async function getGallery(): Promise<GalleryEntry[]> {
       slug,
       caption: entry.caption,
       projectName: entry.projectName ?? "",
+      lead: entry.leadTestimonial ? leadsBySlug.get(entry.leadTestimonial) : undefined,
       disciplines: [...disciplines],
       image: entry.image ?? undefined,
       alt: entry.alt ?? "",

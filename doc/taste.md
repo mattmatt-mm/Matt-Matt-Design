@@ -274,6 +274,22 @@ not decorative borders and should remain where required.
 ## 7. Surface relationships
 
 - Preserve the 4px grid.
+- Keep a deliberate gap when tightening a list. Home V2 Experience leaves
+  8px on each side of the 1px divider to give the logos room. Writing leaves
+  4px on each side. Hover and keyboard focus send a color pulse along the
+  existing divider.
+- The V2 header and homepage use the same width as V1 Fun and Components,
+  capped at 1200px with at least 24px viewport gutters. Home, Writing, Fun,
+  and Browse use the icon tabs. Subpages use a breadcrumb as the page heading.
+  In either layout, the signature is centered and Let’s Work sits at the right.
+  The V2 AI trigger sits at the bottom center, aligned with the open panel.
+- Homepage galleries use two columns of 3:2 thumbnails. The original
+  homepage has a List and Grid switcher above the first project, using 28px
+  faces and 2px outer padding, with 16px icons. Grid opens by default.
+  List matches the Writing index’s 16px row padding and responsive gap
+  between thumbnails and text.
+- Gallery thumbnails use the brand or project name as the heading. Project
+  Melo, Kedonia, and Neardeal link their leads’ names to individual testimonials.
 - Use exactly 8px between companion surfaces, including response/form and
   response/follow-up composer.
 - Keep distinct objects separate when the approved design separates them.
@@ -322,9 +338,18 @@ not decorative borders and should remain where required.
 - Switching among Home, Writing, Fun, and Browse fades the incoming page in
   over 240ms with 8px of horizontal travel in dock order and 2px of blur.
   Direct loads and reduced motion show the page immediately.
+- Interactive rows in the project list, Writing, Experience, and Browse send
+  one color pulse outward along the existing divider on hover or keyboard
+  focus. The gray rule stays visible. Reduced motion skips the pulse.
+- When switching V2 tabs or gallery views, the previous control contracts to
+  its icon and the next expands in place. Incoming letters sharpen one by one.
 - Animated text swaps use a brief blur and about 2px of vertical movement.
   For reduced motion, keep the opacity transition. [Emil Kowalski's design engineering skill](https://github.com/emilkowalski/skills/blob/main/skills/emil-design-eng/SKILL.md)
 - Avoid decorative bounce, parallax, and persistent page movement.
+- The V2 hero and the wave below the original homepage gallery respond to
+  mouse height across the viewport. The response follows the moving crest
+  and tapers toward both ends. Both waves span the viewport. The pause
+  control below the original homepage gallery is inset 24px.
 - The active AI opening does not use a goo or liquid overlay. Keep the vendored
   [liquid-taffy](https://github.com/arknow91/liquid-taffy) experiment dormant
   until it can become the real shared surface without a layer swap.
@@ -449,18 +474,19 @@ portfolio but not its look. See `doc/reading-width-rail-cursor-stats-plan.md`.
 - Writing posts show their cover below the title at the reading column width.
 - Motion exported from Matt's own tools (Lottie) plays as he made it, in his
   order, inside the site's frame — no added chrome around it.
-- Detail pages carry a text-only section rail on the screen's left edge: muted
-  sections, the current one in fg, no markers or boxes. It steps aside (3px
-  blur fade) while breakout imagery passes beneath it rather than printing over
-  a picture.
-- The normal cursor stays. Only project targets turn it into a dot with a
-  floating label on the elevated squircle surface: "View project" for a case
-  study, "View website" for a link off the site, "Zoom" over a case-study
-  image and "Close" over the zoomed view. Never on touch, never on ordinary
-  links. The dot is 12px, inverts whatever is beneath it (a white dot under a
-  difference blend, so it reads on dark images and in dark mode) and shrinks
-  to 75% while the button is held, on the 120ms press-shrink clock. The label
-  is centred on the dot and does not invert (Matt, 2026-10-18).
+- V1 and V2 detail pages show thin lines on the left at an 8px pitch. The
+  active line is longer and uses the foreground color. The lines follow the
+  pointer immediately from the right, top, or bottom edge and resist slightly
+  near the reveal. In the leftmost 32px and middle half of the rail, the rows
+  spread to full spacing with a small overshoot as the headings resolve from
+  a 3px blur. Labels stay visible until the pointer leaves. Keyboard focus
+  reveals the headings directly. The rail steps aside while breakout imagery
+  passes beneath it.
+- The system pointer stays visible. On marked targets a squircle label
+  follows beside it with a difference blend that inverts the content underneath.
+  Case studies use "View project", Writing entries use "Read article",
+  and images use "Zoom" or "Close". The label appears for mouse hover only
+  and keeps its full size while it fades and blurs out.
 - Image zoom moves the image itself from the page to the window centre and
   back; it never cross-fades a second copy in.
 - A home gallery card opens its case study by morphing its picture into
@@ -493,13 +519,18 @@ portfolio but not its look. See `doc/reading-width-rail-cursor-stats-plan.md`.
   2026-10-19). Use foreground-coloured ink; do not keep white or cream fills
   or rely on raster inversion. See `doc/illustration-animation-workflow.md`
   for the 404 tree’s ink filter.
+- The 404 tree sits at the center of the viewport with the “Welcome Home, Son”
+  link below. The page title and main landmark identify the missing page.
 
 - Profile opens inside Browse with a React Bits lanyard badge. Matt Tam's name
   and role sit at opposite ends of the header. The role and linked project
-  history use 10px type, with space between year groups. The links are HTML
-  projected onto the moving card. Drag sideways or pull down to bend the
-  strap. Release returns the card to center, inside the canvas. Reduced
-  motion returns it immediately. The “Scroll down” link leads to comments.
+  history use 10px type, with space between year groups. Each project uses the
+  same company logo as V2 in a 16px tile with 2px squircle corners.
+  The links are HTML projected onto the moving card. Drag sideways or pull
+  down to bend the strap. Release returns the card to center, inside the
+  canvas. Reduced motion returns it immediately. The “Scroll down” link
+  leads to comments.
+  On V2 Profile, the top 48px of the strap fade into the page background.
   The Wall of Portfolios 2026 badge and the INSIDE LVMH certificate sit
   under the role at the upper right, with a small overlap and tilt. The
   project history is anchored at the bottom left. Profile and the Home

@@ -14,7 +14,7 @@ import { Scroll } from "@phosphor-icons/react/dist/ssr/Scroll";
 import { Sparkle } from "@phosphor-icons/react/dist/ssr/Sparkle";
 import { UserCircle } from "@phosphor-icons/react/dist/ssr/UserCircle";
 import { X } from "@phosphor-icons/react/dist/ssr/X";
-import Link from "next/link";
+import { SiteLink as Link } from "@/components/site/SiteLink";
 import { useContext, useMemo, useRef, useState } from "react";
 import {
   GUIDED_WALKTHROUGH_LABEL,
@@ -105,7 +105,7 @@ function BrowseShortcuts() {
         <SiteSquircle asChild key={label}>
           <ul className="browse-shortcut-group" role="list" aria-label={label}>
             {items.map((shortcut) => (
-              <li key={shortcut.title}>
+              <li key={shortcut.title} className="divider-sweep">
                 {"href" in shortcut ? (
                   <Link
                     href={shortcut.href}
@@ -188,7 +188,7 @@ export function PortfolioBrowse({ entries }: { entries: PortfolioSearchEntry[] }
           <ul className="browse-results" aria-label="Search results">
             {results.map((entry) => (
               <li key={entry.href}>
-                <Link href={entry.href} prefetch={false} className="browse-result press-shrink">
+                <Link href={entry.href} prefetch={false} className="browse-result divider-sweep divider-sweep-on-hover press-shrink">
                   <span>{entry.title}</span>
                   <span className="browse-result-kind">{entry.kind}</span>
                   <ArrowRight size={16} aria-hidden="true" />

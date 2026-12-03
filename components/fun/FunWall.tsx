@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import { SiteLink as Link } from "@/components/site/SiteLink";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useMemo } from "react";
 import { FunVideo } from "@/components/fun/FunVideo";

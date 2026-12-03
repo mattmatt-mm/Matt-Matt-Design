@@ -1,5 +1,6 @@
 import * as React from "react";
-import Link from "next/link";
+import { SectionRail, type SectionRailItem } from "@mattmattdesign/section-rail";
+import { SiteLink as Link } from "@/components/site/SiteLink";
 import Markdoc, {
   type Config,
   type Node,
@@ -16,7 +17,7 @@ import { Notes } from "./Notes";
 import { POINT_FIGURES } from "./PointFigure";
 import { Point, Points } from "./Points";
 import { Recording } from "./Recording";
-import { ThumbnailSquircle } from "./SiteSquircle";
+import { SiteSquircle, ThumbnailSquircle } from "./SiteSquircle";
 import { Stat, Stats } from "./Stats";
 import { VideoPlayer } from "./VideoPlayer";
 
@@ -50,6 +51,55 @@ function slugify(text: string) {
     .toLowerCase()
     .replace(/[^\p{L}\p{N}]+/gu, "-")
     .replace(/^-+|-+$/g, "");
+}
+
+const railTrialCaptions = {
+  headings: "Every heading stays visible and links directly to its section.",
+  wide: "The marks keep their original row spacing. Hover or tab into the rail to read the headings.",
+  staged: "Move in from the right, top, or bottom. The lines spread as you approach, then turn into headings inside the purple area.",
+} as const;
+
+type RailTrial = keyof typeof railTrialCaptions;
+
+function RailBoundary({ sections, variant }: { sections: SectionRailItem[]; variant: RailTrial }) {
+  return (
+    <figure className="rail-boundary-figure" data-rail-trial={variant}>
+      <SiteSquircle asChild>
+        <div className="rail-trial-frame">
+          {variant === "staged" ? (
+            <>
+              <div className="rail-boundary-diagram">
+                <div className="rail-boundary-width" aria-hidden="true"><span>20%</span><span>80%</span></div>
+                <div className="rail-boundary-area">
+                  <span className="rail-boundary-reveal" aria-hidden="true" />
+                  <SectionRail
+                    className="rail-boundary-demo"
+                    sections={sections}
+                    current={sections[1]?.id}
+                    label="Section rail boundary example"
+                  />
+                </div>
+                <div className="rail-boundary-height" aria-hidden="true"><span>25%</span><span>50%</span><span>25%</span></div>
+              </div>
+              <div className="rail-boundary-key">
+                <span><i aria-hidden="true" />1. Spread the lines</span>
+                <span><i aria-hidden="true" />2. Reveal the headings</span>
+              </div>
+            </>
+          ) : (
+            <nav className="rail-trial-nav" aria-label={variant === "headings" ? "Always-visible headings example" : "Wide lines example"}>
+              <ul>
+                {sections.map(({ id, text }, index) => (
+                  <li key={id}><a href={`#${id}`} aria-current={index === 1 ? "location" : undefined}><span>{text}</span></a></li>
+                ))}
+              </ul>
+            </nav>
+          )}
+        </div>
+      </SiteSquircle>
+      <figcaption className="media-caption">{railTrialCaptions[variant]}</figcaption>
+    </figure>
+  );
 }
 
 const config = {
@@ -111,6 +161,22 @@ const config = {
     },
   },
   tags: {
+    "rail-boundary": {
+      selfClosing: true,
+      attributes: {
+        sections: { type: Array, required: true },
+        variant: { type: String, matches: Object.keys(railTrialCaptions), default: "staged" },
+      },
+      transform(node: Node, cfg: Config) {
+        const { sections, variant } = node.transformAttributes(cfg) as { sections: string[]; variant: RailTrial };
+        const prefix = cfg.variables?.idPrefix as string | undefined;
+        const items = sections.map((text) => ({
+          id: prefix ? `${prefix}--${slugify(text)}` : slugify(text),
+          text,
+        }));
+        return new Markdoc.Tag("RailBoundary", { sections: items, variant }, []);
+      },
+    },
     "media-figure": {
       render: "figure",
     },
@@ -255,6 +321,7 @@ const components = {
   Point,
   Points,
   PortfolioLink: Link,
+  RailBoundary,
   Recording,
   Stat,
   Stats,

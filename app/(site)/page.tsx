@@ -6,9 +6,11 @@ import { Intro } from "@/components/Intro";
 import { JsonLd } from "@/components/JsonLd";
 import { PortfolioLaunch } from "@/components/PortfolioLaunch";
 import { RowList } from "@/components/RowList";
+import { HeroWave } from "@/components/home/HeroWave";
 import { getBadgeStickers, getComments, getExperience, getGallery, getSettings } from "@/lib/content";
 import { person, siteDescription } from "@/lib/site";
 import { homeSchema } from "@/lib/structured-data";
+import styles from "./home.module.css";
 
 export const metadata: Metadata = {
   description: siteDescription,
@@ -18,7 +20,7 @@ export const metadata: Metadata = {
 /** / — home is the Gallery, the left-most tab. */
 export default async function HomePage() {
   const [entries, settings, comments, experience] = await Promise.all([
-    getGallery(),
+    getGallery("home"),
     getSettings(),
     getComments(),
     getExperience(),
@@ -40,6 +42,9 @@ export default async function HomePage() {
       <main id="portfolio-home" tabIndex={-1} className="mt-6 outline-none">
         <HomeOverview comments={comments} />
         <HomeFeed entries={entries} />
+        <div className={styles.wave}>
+          <HeroWave label="wave animation" />
+        </div>
       </main>
     </>
   );

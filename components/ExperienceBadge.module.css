@@ -49,6 +49,17 @@
   inset: 0;
 }
 
+:global(#v2-content) .stage:not([data-launch]) .viewport::before,
+:global(#v2-content) .stage:not([data-launch]) .viewport .scene {
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    rgb(0 0 0 / 16%) 0.75rem,
+    rgb(0 0 0 / 84%) 2.25rem,
+    black 3rem
+  );
+}
+
 .face {
   position: absolute;
   inset: calc(var(--lanyard-height) * 0.192) auto auto 50%;
@@ -145,7 +156,7 @@
   align-items: center;
   justify-content: flex-end;
   /* On shorter cards, let the sticker row shrink before the project list. */
-  height: min(30cqw, 72px);
+  height: var(--badge-stickers-height, min(30cqw, 72px));
   min-height: 0;
   margin-block: 8px 4px;
   margin-inline-end: -4px;

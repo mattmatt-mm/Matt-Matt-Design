@@ -40,6 +40,7 @@ export function CaseStudyChain({
                 </p>
               ) : null}
               <h1
+                data-page-heading={source === "site" ? "" : undefined}
                 className="text-title"
                 data-splash-target={eyebrow ? "title" : undefined}
               >

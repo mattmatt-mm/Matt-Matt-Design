@@ -1,0 +1,267 @@
+.header {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.5rem;
+  width: var(--wide-page-width);
+  margin-inline: auto;
+  padding-block-start: 1rem;
+  font-family: var(--font-site-allo);
+  font-weight: 400;
+}
+
+.breadcrumb,
+.parent {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.breadcrumb {
+  min-width: 0;
+}
+
+.parent {
+  min-height: 2.75rem;
+  color: var(--color-muted-readable);
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.parent:hover {
+  color: var(--color-fg);
+}
+
+.separator {
+  color: var(--color-muted-readable);
+}
+
+.heading {
+  font: inherit;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.tabs {
+  --tab-motion: 280ms var(--ai-ease);
+  display: flex;
+  gap: 2px;
+  isolation: isolate;
+}
+
+.tab,
+.cta,
+.signature {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.tabFace {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+}
+
+.iconBox {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  padding: 4px;
+}
+
+.tabLabelSlot {
+  display: grid;
+  grid-template-columns: minmax(0, 0fr);
+  transition: grid-template-columns var(--tab-motion);
+}
+
+.tab[aria-current] .tabLabelSlot,
+.tab[aria-pressed="true"] .tabLabelSlot {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.tabLabel {
+  overflow: hidden;
+}
+
+.tabText,
+.ctaLabel {
+  display: inline-flex;
+  align-items: center;
+}
+
+.tabText {
+  padding-inline-end: 4px;
+}
+
+.tabLetter {
+  opacity: 0;
+  filter: blur(3px);
+  transform: translateY(2px);
+  transition:
+    opacity 140ms ease-out,
+    filter 140ms ease-out,
+    transform 140ms ease-out;
+}
+
+.tab[aria-current] .tabLetter,
+.tab[aria-pressed="true"] .tabLetter {
+  opacity: 1;
+  filter: none;
+  transform: none;
+  transition-delay: var(--letter-delay);
+}
+
+.tabHighlight {
+  --tab-fill: color-mix(in srgb, var(--color-fg) 8%, var(--color-bg));
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  opacity: 0;
+  /* Only the middle stretches. The squircle corners retain their geometry. */
+  background: linear-gradient(var(--tab-fill), var(--tab-fill)) center / calc(100% - 14px) 100% no-repeat;
+  pointer-events: none;
+  transition: opacity var(--tab-motion);
+}
+
+.highlightEdge {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  display: flex;
+  width: 8px;
+  overflow: hidden;
+}
+
+.highlightEdge:last-child {
+  inset-inline: auto 0;
+  justify-content: flex-end;
+}
+
+.highlightEdge > span {
+  flex: none;
+  background: var(--tab-fill);
+}
+
+.tab[aria-current] .tabHighlight,
+.tab[aria-pressed="true"] .tabHighlight,
+.tab:hover .tabHighlight {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tabLabelSlot,
+  .tabLetter,
+  .tabHighlight {
+    transition: none;
+  }
+}
+
+.cta {
+  grid-column: 3;
+  justify-self: end;
+}
+
+.ctaFace {
+  background: var(--color-ai-action);
+  color: var(--color-on-ai-action);
+}
+
+.ctaLabel {
+  min-height: 24px;
+  padding-inline: 8px;
+}
+
+.cta:hover .ctaFace {
+  background: color-mix(in srgb, var(--color-ai-action) 85%, var(--color-bg));
+}
+
+.signature {
+  grid-column: 2;
+  justify-self: center;
+  color: var(--color-muted);
+}
+
+.signature::before {
+  width: 6.5rem;
+  aspect-ratio: 428 / 128;
+  background: currentColor;
+  mask:
+    url("/signature-main.png") center / contain no-repeat,
+    url("/signature-mark-left.png") center / contain no-repeat,
+    url("/signature-mark-right.png") center / contain no-repeat;
+  content: "";
+}
+
+.tab:focus-visible,
+.cta:focus-visible {
+  outline-offset: -0.1875rem;
+}
+
+.skip {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  padding: 0.5rem;
+  background: var(--color-bg);
+  transform: translateY(-200%);
+}
+
+.skip:focus {
+  transform: none;
+}
+
+@media (pointer: coarse) {
+  .tab {
+    min-width: 2.75rem;
+  }
+}
+
+@media (max-width: 44rem) {
+  .header > .tabs {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .header:has(> .tabs) :is(.signature, .cta) {
+    grid-row: 2;
+  }
+
+  .breadcrumb {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .signature,
+  .cta {
+    grid-row: 1;
+  }
+
+  .signature::before {
+    width: 5rem;
+  }
+}
+
+@media (max-width: 24rem) {
+  .tabs {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 22rem) {
+  .signature::before {
+    width: 4rem;
+  }
+
+  .ctaLabel {
+    padding-inline: 0.25rem;
+  }
+}

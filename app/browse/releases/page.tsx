@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { SiteLink as Link } from "@/components/site/SiteLink";
 import { Column } from "@/components/Column";
 import { ReleasePreviews } from "@/components/releases/ReleasePreviews";
 import { releases, releaseVersion } from "@/lib/releases";
@@ -21,7 +21,7 @@ export default function ReleasesPage() {
   return (
     <Column>
       <main>
-        <h1 className="text-title">Releases</h1>
+        <h1 data-page-heading className="text-title">Releases</h1>
         <ol aria-label="Release history" className="mt-8 divide-y divide-line">
           {releases.map((release) => {
             const version = releaseVersion(release.patch);

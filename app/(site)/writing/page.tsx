@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
+import { SiteLink as Link } from "@/components/site/SiteLink";
 import { ThumbnailSquircle } from "@/components/SiteSquircle";
 import { getWriting } from "@/lib/content";
 
@@ -22,18 +22,19 @@ export default async function WritingPage() {
   const posts = await getWriting();
   return (
     <main>
-      <h1 className="mb-2 text-title">Writing</h1>
+      <h1 data-page-heading className="mb-2 text-title">Writing</h1>
       <ul>
         {posts.map((post) => {
           const titleId = `writing-${post.slug}`;
           const lang = post.lang === "zh" ? "zh-Hant" : undefined;
 
           return (
-            <li key={post.slug} className="border-b border-line">
+            <li key={post.slug} className="divider-sweep divider-sweep-on-hover border-b border-line">
               <article>
                 <Link
                   href={`/writing/${post.slug}`}
                   aria-labelledby={titleId}
+                  data-cursor="Read article"
                   className="group press-shrink flex flex-col gap-3 py-4 no-underline sm:flex-row sm:items-center sm:gap-6"
                 >
                   <div className="min-w-0 flex-1 space-y-1">

@@ -159,14 +159,14 @@ function StickerDetail({ sticker, trigger, onClose }: {
   );
 }
 
-export function BadgeStickers({ stickers }: { stickers: BadgeSticker[] }) {
+export function BadgeStickers({ stickers, className }: { stickers: BadgeSticker[]; className?: string }) {
   const [active, setActive] = useState<{ sticker: BadgeSticker; trigger: HTMLButtonElement } | null>(null);
 
   if (!stickers.length) return null;
 
   return (
     <>
-      <div className={styles.stickers}>
+      <div className={className ? `${styles.stickers} ${className}` : styles.stickers}>
         {stickers.map((sticker) => (
           <button
             key={sticker.artwork}

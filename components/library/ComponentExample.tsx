@@ -3,6 +3,7 @@ import { SitePhotobook } from "@/components/photobook/SitePhotobook";
 import type { LibraryModule } from "@/lib/component-library";
 import { PULL_CARD_PREVIEW_PATH } from "@/lib/portfolio-launch";
 import { DockExample } from "./DockExample";
+import { SectionRailExample } from "./SectionRailExample";
 import styles from "./Library.module.css";
 
 const samplePages = [
@@ -32,6 +33,8 @@ export function ComponentExample({ component }: { component: LibraryModule }) {
     }
     case "dynamic-dock":
       return <DockExample />;
+    case "section-rail":
+      return <SectionRailExample />;
     case "flipbook":
       return <div className={styles.bookExample}><SitePhotobook pages={samplePages} label="Field notes flipbook" /></div>;
     case "pull-card-transition":

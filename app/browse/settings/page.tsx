@@ -11,7 +11,7 @@ export default function SettingsPage() {
   return (
     <Column>
       <main>
-        <h1 className="mb-6 text-title">Settings</h1>
+        <h1 data-page-heading className="mb-6 text-title">Settings</h1>
         <AppearanceSettings />
       </main>
     </Column>

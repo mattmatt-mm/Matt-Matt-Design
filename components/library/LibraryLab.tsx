@@ -88,7 +88,7 @@ export function LibraryInstall({ canonicalOrigin, registryPath, dependencies }: 
   return (
     <div className={styles.sourceFiles}>
       <CopyableCode title="Registry" text={`npx shadcn@latest add ${origin}${registryPath}`} />
-      <CopyableCode title="Manual dependencies" text={`npm install ${manualPackages}`} />
+      {manualPackages && <CopyableCode title="Manual dependencies" text={`npm install ${manualPackages}`} />}
     </div>
   );
 }

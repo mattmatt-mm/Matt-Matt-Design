@@ -1,0 +1,9 @@
+.wave {
+  --wave-control-inset: 1.5rem;
+  position: relative;
+  isolation: isolate;
+  width: 100vw;
+  height: clamp(10rem, 26vw, 20rem);
+  margin-block-start: 4rem;
+  margin-inline: calc((100% - 100vw) / 2);
+}

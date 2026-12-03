@@ -50,7 +50,7 @@ export function Comments({ comments }: { comments: Comment[] }) {
     <section id="comments" aria-label="Comments" className="mt-24 scroll-mt-6">
       <CommentsFloat>
         {comments.map((c) => (
-          <li key={c.name} className="comment-slot" data-float>
+          <li key={c.slug} id={`comment-${c.slug}`} className="comment-slot scroll-mt-6" data-float>
             <div className="comment-float">
               <div className="comment-lift">
                 <SiteSquircle className="comment-card">

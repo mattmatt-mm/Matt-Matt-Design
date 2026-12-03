@@ -4,6 +4,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { MAX_AI_TURNS } from "@/lib/ai/limits";
 import { PORTFOLIO_LAUNCH_END, PULL_CARD_PREVIEW_PATH } from "@/lib/portfolio-launch";
+import { isV2Path, originalPathname, v2Href } from "@/lib/site-version";
 import { AiDock } from "@/components/ai/AiDock";
 import {
   AiAnswer,
@@ -75,7 +76,7 @@ function tourOfferedRecently() {
 }
 
 function currentProjectSlug() {
-  const path = window.location.pathname;
+  const path = originalPathname(window.location.pathname);
   const workSlug = path.match(/^\/work\/([^/]+)\/?$/)?.[1];
   if (workSlug) return workSlug;
   if (path.startsWith("/tour/")) {
@@ -105,11 +106,12 @@ type AIExperienceProps = {
 
 export function AIExperience(props: AIExperienceProps) {
   const pathname = usePathname();
-  if (pathname === PULL_CARD_PREVIEW_PATH) return <>{props.children}</>;
+  if (originalPathname(pathname) === PULL_CARD_PREVIEW_PATH) return <>{props.children}</>;
   return <SiteAIExperience {...props} pathname={pathname} />;
 }
 
 function SiteAIExperience({ children, tourCatalog, pathname }: AIExperienceProps & { pathname: string }) {
+  const pagePath = originalPathname(pathname);
   const trigger = useRef<HTMLButtonElement | null>(null);
   const actionOpener = useRef<HTMLButtonElement | null>(null);
   const requestInFlight = useRef(false);
@@ -180,10 +182,13 @@ function SiteAIExperience({ children, tourCatalog, pathname }: AIExperienceProps
     resumeTracking();
     let timer: number | undefined;
     const welcome = () => {
-      const path = window.location.pathname;
+      const locationPath = window.location.pathname;
+      const path = originalPathname(locationPath);
       if (path.startsWith("/keystatic")) return;
-      const askCookies = trackingDecision() === null;
       const forced = new URLSearchParams(window.location.search).has("tour");
+      // Versioned pages expose the AI entry points in their navigation.
+      if (isV2Path(locationPath) && !forced) return;
+      const askCookies = trackingDecision() === null;
       tourDue.current =
         !path.startsWith("/tour/") && (forced || !tourOfferedRecently());
       if (!askCookies && !tourDue.current) return;
@@ -265,8 +270,8 @@ function SiteAIExperience({ children, tourCatalog, pathname }: AIExperienceProps
   function openAi() {
     if (splash) return;
     hideBubble();
-    const picks = pathname.startsWith("/tour/")
-      ? parseFocus(pathname.slice("/tour/".length))
+    const picks = pagePath.startsWith("/tour/")
+      ? parseFocus(pagePath.slice("/tour/".length))
       : null;
     if (picks) {
       track("tour_configure_opened", { focus: focusSlug(picks) });
@@ -333,7 +338,8 @@ function SiteAIExperience({ children, tourCatalog, pathname }: AIExperienceProps
   function startTour(button: HTMLElement) {
     if (splash) return;
     const focus = focusSlug(tourPicks);
-    const href = `/tour/${focus}`;
+    const tourHref = `/tour/${focus}`;
+    const href = isV2Path(pathname) ? v2Href(tourHref) : tourHref;
     track("tour_started", { focus, disciplines: tourPicks });
     setConfiguring(false);
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -363,8 +369,8 @@ function SiteAIExperience({ children, tourCatalog, pathname }: AIExperienceProps
     setOpen(false);
     setTourStep(null);
     setConfiguring(false);
-    if (!pathname.startsWith("/tour/")) hideBubble();
-  }, [pathname, hideBubble]);
+    if (!pagePath.startsWith("/tour/")) hideBubble();
+  }, [pathname, pagePath, hideBubble]);
 
   useEffect(
     () => () => {

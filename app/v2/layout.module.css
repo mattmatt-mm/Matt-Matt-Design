@@ -1,0 +1,7 @@
+.content:focus {
+  outline: none;
+}
+
+.content :is([data-page-heading], [data-page-back]) {
+  display: none;
+}

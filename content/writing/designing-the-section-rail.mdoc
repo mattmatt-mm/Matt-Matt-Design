@@ -1,0 +1,43 @@
+---
+title: Designing the section rail
+lang: en
+publishedAt: 2026-12-03
+draft: false
+summary: I tried wide gaps, hover triggers, and a short ease-out before finding a table of contents that follows the mouse.
+---
+On the [HKUST AIS case study](/work/hkust-ais), I wanted readers to see where they were without a long list of headings beside the work. The rail starts as a stack of short lines. The longer line marks the section you’re reading.
+
+## What I tried
+
+**1. Words only.** I could go straight to a heading I remembered, but a long list of words competed with the story. Replacing the words with marks meant asking the reader to hover first, find the link again, and move up or down to reach it. I wanted the space back without making that learned movement harder.
+
+{% rail-boundary variant="headings" sections=["What I tried", "Draw the reveal boundary", "How it works"] /%}
+
+**2. Lines with wide gaps.** I kept each heading’s old position and hid it behind a line. The gaps still took up the full height of the list, so I brought the marks down to 8px apart at rest.
+
+{% rail-boundary variant="wide" sections=["What I tried", "Draw the reveal boundary", "How it works"] /%}
+
+**3. Spread, then reveal.** I tried an outer hover zone that spread the lines and a second zone that showed the words. The first version jumped as soon as I entered. Tying the spread to the pointer helped, but adding 100ms of easing made it feel late. I dropped that easing, widened the approach from 112px to 128px, and kept the elastic motion for the moment the headings appear.
+
+## Draw the reveal boundary
+
+The first two-stage version only checked horizontal position. It could reveal the headings as soon as I entered from below. The blue zone now lets the lines spread from the right, top, or bottom. The purple zone reveals the words. It covers the **leftmost 20% and middle 50%** of the hit area, or the first 32px on the 160px rail.
+
+{% rail-boundary variant="staged" sections=["What I tried", "Draw the reveal boundary", "How it works"] /%}
+
+## How it works
+
+Measure the pointer from the right edge and from the nearer of the top and bottom edges. Divide each distance by the length of its approach zone. The smaller value sets the spread. That’s why coming in from below starts near zero, even when the pointer is already lined up with the left edge.
+
+```js
+// x and y are measured from the top-left corner of the rail.
+const xDepth = (width - x) / (0.8 * width);
+const yDepth = Math.min(y, height - y) / (0.25 * height);
+const approach = Math.max(0, Math.min(1, xDepth, yDepth));
+const preview = 0.5 * (approach + 0.24 * approach * (1 - approach));
+const reveal = approach === 1;
+```
+
+The preview follows the pointer up to half the full spread. Once both distances reach the boundary, the lines spread the rest of the way, overshoot slightly, and fade into the headings. The links stay open until the pointer leaves.
+
+Tabbing into the rail or tapping it opens the headings directly. With reduced motion, they appear without the stretch or blur. The [Section rail component](/components/section-rail) has the same interaction and the source code.

@@ -1,0 +1,30 @@
+.logo {
+  --experience-logo-size: 1.5rem;
+  display: grid;
+  inline-size: var(--experience-logo-size);
+  block-size: var(--experience-logo-size);
+  flex: none;
+  place-items: center;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--color-fg) 9%, var(--color-bg));
+  font-size: 0.625rem;
+  font-weight: 650;
+  letter-spacing: -0.035em;
+}
+
+.logo[data-size="16"] {
+  --experience-logo-size: 1rem;
+  font-size: 0.5rem;
+}
+
+.logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.logo[data-company="bowtie-jp-health"] img {
+  padding: calc(var(--experience-logo-size) / 12);
+  background: white;
+  object-fit: contain;
+}

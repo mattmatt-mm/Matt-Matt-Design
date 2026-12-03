@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import { SiteLink as Link } from "@/components/site/SiteLink";
 import { Copy } from "@phosphor-icons/react/dist/ssr/Copy";
 import { MagnifyingGlass } from "@phosphor-icons/react/dist/ssr/MagnifyingGlass";
 import { House } from "@phosphor-icons/react/dist/ssr/House";
@@ -29,6 +29,11 @@ function ModuleStill({ slug }: { slug: ModuleSlug }) {
       return <div className={`${styles.dockThumb} navigation-surface`}>
         {[House, PenNib, Sparkle, MagnifyingGlass].map((Icon, index) => <span key={index}><Icon size={20} /></span>)}
       </div>;
+    case "section-rail":
+      return <div className={styles.railThumb}>
+        <div className={styles.railThumbMarkers}><span /><span /><span /><span /></div>
+        <div className={styles.railThumbText}><span /><span /><span /></div>
+      </div>;
     case "flipbook":
       return <div className={styles.bookThumb}>
         <Image src="/images/components/flipbook/page-2.webp" width={600} height={848} alt="" sizes="160px" />
@@ -48,7 +53,7 @@ export default function ComponentsPage() {
       <JsonLd data={componentCatalogSchema()} />
       <header className={styles.header}>
         <div>
-          <h1 className="text-title">Components</h1>
+          <h1 data-page-heading className="text-title">Components</h1>
           <p>{componentLibraryDescription}</p>
         </div>
       </header>

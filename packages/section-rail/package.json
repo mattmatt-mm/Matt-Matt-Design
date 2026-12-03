@@ -1,0 +1,31 @@
+{
+  "name": "@mattmattdesign/section-rail",
+  "version": "0.1.2",
+  "description": "A React section navigator with pointer-driven spacing and an elastic heading reveal.",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./SectionRail.tsx",
+      "default": "./SectionRail.tsx"
+    },
+    "./styles.css": "./section-rail.css"
+  },
+  "publishConfig": {
+    "exports": {
+      ".": {
+        "types": "./dist/SectionRail.d.ts",
+        "default": "./dist/SectionRail.js"
+      },
+      "./styles.css": "./section-rail.css"
+    }
+  },
+  "files": ["dist", "section-rail.css"],
+  "scripts": {
+    "prepack": "tsc -p tsconfig.build.json"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  }
+}
