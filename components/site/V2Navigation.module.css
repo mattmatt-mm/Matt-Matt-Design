@@ -156,9 +156,14 @@
 }
 
 .tab[aria-current] .tabHighlight,
-.tab[aria-pressed="true"] .tabHighlight,
-.tab:hover .tabHighlight {
+.tab[aria-pressed="true"] .tabHighlight {
   opacity: 1;
+}
+
+@media (hover: hover) {
+  .tab:hover .tabHighlight {
+    opacity: 1;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -226,6 +231,24 @@
 @media (pointer: coarse) {
   .tab {
     min-width: 2.75rem;
+  }
+
+  .tab[aria-pressed] {
+    position: relative;
+    min-width: 0;
+  }
+
+  /* Extend the compact target outward so the 44px hit area adds no gap. */
+  .tab[aria-pressed="false"]::after {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    inline-size: 2.75rem;
+    content: "";
+  }
+
+  .tab[aria-pressed="false"]:first-child::after {
+    inset-inline: auto 0;
   }
 }
 

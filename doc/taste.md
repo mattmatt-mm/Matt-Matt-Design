@@ -299,6 +299,8 @@ not decorative borders and should remain where required.
 - Homepage galleries use two columns of 3:2 thumbnails. The original
   homepage has a List and Grid switcher above the first project, using 28px
   faces and 2px outer padding, with 16px icons. Grid opens by default.
+  The faces sit 2px apart for touch and pointer input. The compact touch
+  target extends outward to 44px.
   List matches the Writing index’s 16px row padding and responsive gap
   between thumbnails and text.
 - On the original homepage, the wave plays without a visible pause control
@@ -320,13 +322,13 @@ not decorative borders and should remain where required.
 - Use the existing background, foreground, muted, and divider tokens.
 - Apply the chosen theme across the site, including navigation, AI controls,
   overlays, native controls, and browser chrome. Settings offers Auto, Light,
-  and Dark. Dark is the default. Auto follows the operating system.
+  and Dark. Auto is the default and follows the operating system.
 - Light uses `#FAFCFD` for the page background and `#374A5F` for filled buttons
   with Soft slate. Classic in Light uses `#FDFDFC` and black.
-- Text color is a separate setting. Soft slate is the default in both themes.
-  It uses `#374A5F` and `#607083` in Light and `#D8E2EE` and `#A9B9CC`
-  in Dark. Classic uses neutral text colors. The text
-  preference is saved independently of the theme.
+- Text color is a separate setting. Classic is the default in both themes
+  and uses neutral text colors. Soft slate uses `#374A5F` and `#607083` in Light
+  and `#D8E2EE` and `#A9B9CC` in Dark. The text preference is saved independently
+  of the theme.
 - Use Allo as the default typeface, with Helvetica Neue, Helvetica, Arial, and
   the existing CJK fallbacks. Helvetica Neue is selectable in Settings.
   Typeface and theme preferences are saved in the browser.

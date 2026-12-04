@@ -57,7 +57,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  colorScheme: "dark light",
+  colorScheme: "light dark",
 };
 
 export default async function RootLayout({
@@ -65,13 +65,13 @@ export default async function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   const [tourCatalog, browseEntries] = await Promise.all([getTourCatalog(), getPortfolioSearchEntries()]);
   return (
-    <html lang="en" data-site-theme="dark" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <head>
         <meta
           id={THEME_COLOR_META_ID}
           name="theme-color"
-          media="all"
-          content={THEME_COLORS.dark}
+          media="not all"
+          content={THEME_COLORS.light}
           suppressHydrationWarning
         />
         <meta
