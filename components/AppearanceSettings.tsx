@@ -23,8 +23,8 @@ const themes = [
 ] as const;
 
 const textColors = [
-  { value: "slate", label: "Soft slate" },
   { value: "classic", label: "Classic" },
+  { value: "slate", label: "Soft slate" },
 ] as const;
 
 const versions = [
@@ -53,15 +53,14 @@ export function AppearanceSettings() {
   const [savedVersion, setSavedVersion] = useState<SiteVersion | null>(null);
   const version = savedVersion ?? (isV2Path(pathname) ? "v2" : "original");
   const [typeface, setTypeface] = useState<Typeface>("allo");
-  const [theme, setTheme] = useState<Theme>("dark");
-  const [textColor, setTextColor] = useState<TextColor>("slate");
+  const [theme, setTheme] = useState<Theme>("auto");
+  const [textColor, setTextColor] = useState<TextColor>("classic");
 
   useEffect(() => {
     const { siteTypeface, siteTheme, siteTextColor } = document.documentElement.dataset;
     if (siteTypeface === "helvetica") setTypeface(siteTypeface);
-    if (siteTheme === "light") setTheme("light");
-    if (siteTheme === undefined) setTheme("auto");
-    if (siteTextColor === "classic") setTextColor(siteTextColor);
+    if (siteTheme === "light" || siteTheme === "dark") setTheme(siteTheme);
+    if (siteTextColor === "slate") setTextColor(siteTextColor);
 
     const prefix = `${SITE_VERSION_COOKIE}=`;
     const saved = document.cookie.split(";").map((cookie) => cookie.trim())
@@ -84,16 +83,16 @@ export function AppearanceSettings() {
 
     syncThemeColor();
     setTheme(value);
-    savePreference(THEME_STORAGE_KEY, value === "dark" ? null : value);
+    savePreference(THEME_STORAGE_KEY, value === "auto" ? null : value);
   }
 
   function selectTextColor(value: TextColor) {
     const { dataset } = document.documentElement;
-    if (value === "slate") delete dataset.siteTextColor;
+    if (value === "classic") delete dataset.siteTextColor;
     else dataset.siteTextColor = value;
     syncThemeColor();
     setTextColor(value);
-    savePreference(TEXT_COLOR_STORAGE_KEY, value === "slate" ? null : value);
+    savePreference(TEXT_COLOR_STORAGE_KEY, value === "classic" ? null : value);
   }
 
   function selectVersion(value: SiteVersion) {

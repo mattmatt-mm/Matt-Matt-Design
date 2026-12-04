@@ -19,18 +19,18 @@
    Components must not contain raw hex values or off-scale pixel numbers.
    --------------------------------------------------------------------------- */
 @theme {
-  /* Light uses a cool background and slate text. */
-  --color-bg: #fafcfd;
+  /* Classic Light uses warm off-white and neutral text. */
+  --color-bg: #fdfdfc;
   --color-ink: #000000;
-  --color-fg: #374a5f;
-  --color-muted: #607083;
-  --color-muted-readable: var(--color-muted);
+  --color-fg: var(--color-ink);
+  --color-muted: #a0a0a0;
+  --color-muted-readable: #737373;
   --color-error: #b42318;
   --color-line: #d9d9d9;
   --color-surface: #ffffff;
   --color-surface-active: rgb(0 0 0 / 5%);
-  --color-content-mask-clear: rgb(250 252 253 / 0%);
-  --color-content-mask-solid: rgb(250 252 253 / 94%);
+  --color-content-mask-clear: rgb(253 253 252 / 0%);
+  --color-content-mask-solid: rgb(253 253 252 / 94%);
   /* The AI's answers and panels are white with the elevated shadow in the
      light theme; only its action buttons stay dark (Matt, 2026-10-19). */
   --color-ai-response: #ffffff;
@@ -38,7 +38,7 @@
   --color-ai-form: #ffffff;
   --color-ai-form-muted: var(--color-muted-readable);
   --color-ai-form-divider: rgb(0 0 0 / 8%);
-  --color-ai-action: #374a5f;
+  --color-ai-action: var(--color-ink);
   --color-on-ai-action: #ffffff;
   --color-shimmer-sunset-coral: #ff5032;
   --color-shimmer-sunset-orange: #ffa028;
@@ -1733,23 +1733,23 @@
     color-scheme: light;
     --wide-page-width: min(var(--container-wide), 100vw - 48px);
 
-    &:where([data-site-text-color="classic"]) {
-      --color-bg: #fdfdfc;
-      --color-fg: var(--color-ink);
-      --color-muted: #a0a0a0;
-      --color-muted-readable: #737373;
-      --color-content-mask-clear: rgb(253 253 252 / 0%);
-      --color-content-mask-solid: rgb(253 253 252 / 94%);
-      --color-ai-action: var(--color-ink);
+    &:where([data-site-text-color="slate"]) {
+      --color-bg: #fafcfd;
+      --color-fg: #374a5f;
+      --color-muted: #607083;
+      --color-muted-readable: var(--color-muted);
+      --color-content-mask-clear: rgb(250 252 253 / 0%);
+      --color-content-mask-solid: rgb(250 252 253 / 94%);
+      --color-ai-action: #374a5f;
     }
 
     @variant site-dark {
       color-scheme: dark;
       --color-bg: #12110f;
       --color-ink: #f3f1ec;
-      --color-fg: #d8e2ee;
-      --color-muted: #a9b9cc;
-      --color-muted-readable: var(--color-muted);
+      --color-fg: var(--color-ink);
+      --color-muted: #96938b;
+      --color-muted-readable: #b2afa7;
       --color-error: #ff847c;
       --color-note-paper: #1c1b18;
       --color-note-rule: rgb(255 255 255 / 7%);
@@ -1761,9 +1761,9 @@
       --color-content-mask-solid: rgb(18 17 15 / 94%);
       /* The dark theme keeps the AI's panels light. */
       --color-ai-response: #f3f1ec;
-      --color-on-ai-response: #374a5f;
+      --color-on-ai-response: #12110f;
       --color-ai-form: #e4e1da;
-      --color-ai-form-muted: #536477;
+      --color-ai-form-muted: #6f6c66;
       --color-ai-form-divider: rgb(18 17 15 / 12%);
       --color-ai-action: #f3f1ec;
       --color-on-ai-action: #12110f;
@@ -1781,12 +1781,12 @@
         inset 0 -2px 4px 0 rgb(243 241 236 / 10%);
       --filter-navigation: drop-shadow(0 2px 10px rgb(0 0 0 / 30%));
 
-      &[data-site-text-color="classic"] {
-        --color-fg: var(--color-ink);
-        --color-muted: #96938b;
-        --color-muted-readable: #b2afa7;
-        --color-on-ai-response: #12110f;
-        --color-ai-form-muted: #6f6c66;
+      &[data-site-text-color="slate"] {
+        --color-fg: #d8e2ee;
+        --color-muted: #a9b9cc;
+        --color-muted-readable: var(--color-muted);
+        --color-on-ai-response: #374a5f;
+        --color-ai-form-muted: #536477;
       }
     }
   }
