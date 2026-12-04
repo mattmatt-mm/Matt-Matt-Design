@@ -6,7 +6,7 @@ import { originalPathname } from "@/lib/site-version";
 import styles from "./DetailTransition.module.css";
 
 const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
-const WIPE = { duration: 710, easing: "cubic-bezier(.81, 0, .26, 1)" };
+const WIPE_DURATION = 710;
 const REVEAL = { duration: 520, easing: "cubic-bezier(.22, 1, .36, 1)" };
 const HEADING = "[data-chain-entry] > h1[data-page-heading]";
 const ROUTE_TIMEOUT = 8_000;
@@ -144,13 +144,16 @@ export function DetailTransition({ children }: { children: ReactNode }) {
     }, { once: true });
 
     router.prefetch(href);
+    const wipeEasing = getComputedStyle(root).getPropertyValue("--detail-splash-ease").trim();
     root.dataset.detailTransition = "cover";
     overlay.hidden = false;
 
     const transition = async () => {
       try {
         void play(backdrop, [{ opacity: 0 }, { opacity: 0.48 }], { duration: 250 });
-        await play(cover, [{ transform: "translateY(100%)" }, { transform: "translateY(0)" }], { ...WIPE, delay: 250 });
+        await play(cover, [{ transform: "translateY(100%)" }, { transform: "translateY(0)" }], {
+          duration: WIPE_DURATION, easing: wipeEasing, delay: 250,
+        });
         if (signal.aborted) return;
 
         navigate();

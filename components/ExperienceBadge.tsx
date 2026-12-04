@@ -53,7 +53,7 @@ export function ExperienceBadge({
       const styles = getComputedStyle(root);
       setColors({
         card: styles.getPropertyValue("--color-surface").trim(),
-        strap: styles.getPropertyValue("--color-fg").trim(),
+        strap: styles.getPropertyValue("--color-ink").trim(),
       });
     }
 

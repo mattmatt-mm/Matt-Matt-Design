@@ -25,7 +25,7 @@
   inset: 0 auto auto 50%;
   width: 16px;
   height: calc(var(--lanyard-height) * 0.2);
-  background: var(--color-fg);
+  background: var(--color-ink);
   translate: -50% 0;
   content: "";
 }

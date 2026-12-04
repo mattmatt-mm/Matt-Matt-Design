@@ -4,8 +4,8 @@ import { useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { SelectMenu } from "@/components/SelectMenu";
 import {
-  THEME_COLORS,
-  THEME_COLOR_META_ID,
+  syncThemeColor,
+  TEXT_COLOR_STORAGE_KEY,
   THEME_STORAGE_KEY,
   TYPEFACE_STORAGE_KEY,
 } from "@/lib/site-appearance";
@@ -22,6 +22,12 @@ const themes = [
   { value: "dark", label: "Dark" },
 ] as const;
 
+const textColors = [
+  { value: "default", label: "Default" },
+  { value: "slate", label: "Soft slate" },
+  { value: "classic", label: "Classic" },
+] as const;
+
 const versions = [
   { value: "original", label: "Original" },
   { value: "v2", label: "V2" },
@@ -29,6 +35,7 @@ const versions = [
 
 type Typeface = (typeof typefaces)[number]["value"];
 type Theme = (typeof themes)[number]["value"];
+type TextColor = (typeof textColors)[number]["value"];
 type SiteVersion = (typeof versions)[number]["value"];
 const VERSION_MAX_AGE = 60 * 60 * 24 * 365;
 
@@ -47,12 +54,15 @@ export function AppearanceSettings() {
   const [savedVersion, setSavedVersion] = useState<SiteVersion | null>(null);
   const version = savedVersion ?? (isV2Path(pathname) ? "v2" : "original");
   const [typeface, setTypeface] = useState<Typeface>("allo");
-  const [theme, setTheme] = useState<Theme>("auto");
+  const [theme, setTheme] = useState<Theme>("dark");
+  const [textColor, setTextColor] = useState<TextColor>("default");
 
   useEffect(() => {
-    const { siteTypeface, siteTheme } = document.documentElement.dataset;
+    const { siteTypeface, siteTheme, siteTextColor } = document.documentElement.dataset;
     if (siteTypeface === "helvetica") setTypeface(siteTypeface);
-    if (siteTheme === "light" || siteTheme === "dark") setTheme(siteTheme);
+    if (siteTheme === "light") setTheme("light");
+    if (siteTheme === undefined) setTheme("auto");
+    if (siteTextColor === "slate" || siteTextColor === "classic") setTextColor(siteTextColor);
 
     const prefix = `${SITE_VERSION_COOKIE}=`;
     const saved = document.cookie.split(";").map((cookie) => cookie.trim())
@@ -73,13 +83,18 @@ export function AppearanceSettings() {
     if (value === "auto") delete dataset.siteTheme;
     else dataset.siteTheme = value;
 
-    const meta = document.querySelector<HTMLMetaElement>(`#${THEME_COLOR_META_ID}`);
-    if (meta) {
-      meta.content = value === "dark" ? THEME_COLORS.dark : THEME_COLORS.light;
-      meta.media = value === "auto" ? "not all" : "all";
-    }
+    syncThemeColor();
     setTheme(value);
-    savePreference(THEME_STORAGE_KEY, value === "auto" ? null : value);
+    savePreference(THEME_STORAGE_KEY, value === "dark" ? null : value);
+  }
+
+  function selectTextColor(value: TextColor) {
+    const { dataset } = document.documentElement;
+    if (value === "default") delete dataset.siteTextColor;
+    else dataset.siteTextColor = value;
+    syncThemeColor();
+    setTextColor(value);
+    savePreference(TEXT_COLOR_STORAGE_KEY, value === "default" ? null : value);
   }
 
   function selectVersion(value: SiteVersion) {
@@ -103,6 +118,12 @@ export function AppearanceSettings() {
         <span>Theme</span>
         <div className="w-48 min-w-0">
           <SelectMenu label="Theme" options={themes} value={theme} onChange={selectTheme} />
+        </div>
+      </div>
+      <div className="flex items-center justify-between gap-4 border-b border-line pb-3">
+        <span>Text color</span>
+        <div className="w-48 min-w-0">
+          <SelectMenu label="Text color" options={textColors} value={textColor} onChange={selectTextColor} />
         </div>
       </div>
       <div className="flex items-center justify-between gap-4">
