@@ -55,8 +55,8 @@ through the guided tour (HR mode).
 | Token | Light (Default) | Dark (Default) | Use |
 |---|---|---|---|
 | `--color-bg` | `#FAFCFD` | `#12110F` | Page background |
-| `--color-fg` | `#374A5F` | `#F3F1EC` | Primary text and active tab |
-| `--color-muted` | `#607083` | `#96938B` | Secondary text |
+| `--color-fg` | `#374A5F` | `#D8E2EE` | Primary text and active tab |
+| `--color-muted` | `#607083` | `#A9B9CC` | Secondary text |
 | `--color-ink` | `#000000` | `#F3F1EC` | Brand marks |
 | `--color-line` | `#D9D9D9` | `#383631` | Hairlines, dividers, image placeholder |
 | `--color-surface` | `#FFFFFF` | `#1C1B18` | Navigation, trigger, and composer surfaces |
@@ -64,9 +64,8 @@ through the guided tour (HR mode).
 
 Dark is the default theme. Browse → Settings offers Auto, Light, and Dark and
 saves the choice in the browser. Auto follows the operating system. Text color
-is saved separately. Default follows the theme’s text palette. Soft slate and
-Classic apply their text colors in either theme. Classic in Light also uses
-`#FDFDFC` for the page background and black for filled buttons. AI answers
+is saved separately. Soft slate is the default in both themes. Classic in Light
+uses `#FDFDFC` for the page background and black for filled buttons. AI answers
 and the tour checklist keep their elevated white surface in Light and warm
 off-white (`#F3F1EC`) in Dark. The squircle surfaces carry their drop
 shadow on an `AiLift` wrapper, because a squircle's own clip trims a filter.

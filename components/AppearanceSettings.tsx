@@ -23,7 +23,6 @@ const themes = [
 ] as const;
 
 const textColors = [
-  { value: "default", label: "Default" },
   { value: "slate", label: "Soft slate" },
   { value: "classic", label: "Classic" },
 ] as const;
@@ -55,14 +54,14 @@ export function AppearanceSettings() {
   const version = savedVersion ?? (isV2Path(pathname) ? "v2" : "original");
   const [typeface, setTypeface] = useState<Typeface>("allo");
   const [theme, setTheme] = useState<Theme>("dark");
-  const [textColor, setTextColor] = useState<TextColor>("default");
+  const [textColor, setTextColor] = useState<TextColor>("slate");
 
   useEffect(() => {
     const { siteTypeface, siteTheme, siteTextColor } = document.documentElement.dataset;
     if (siteTypeface === "helvetica") setTypeface(siteTypeface);
     if (siteTheme === "light") setTheme("light");
     if (siteTheme === undefined) setTheme("auto");
-    if (siteTextColor === "slate" || siteTextColor === "classic") setTextColor(siteTextColor);
+    if (siteTextColor === "classic") setTextColor(siteTextColor);
 
     const prefix = `${SITE_VERSION_COOKIE}=`;
     const saved = document.cookie.split(";").map((cookie) => cookie.trim())
@@ -90,11 +89,11 @@ export function AppearanceSettings() {
 
   function selectTextColor(value: TextColor) {
     const { dataset } = document.documentElement;
-    if (value === "default") delete dataset.siteTextColor;
+    if (value === "slate") delete dataset.siteTextColor;
     else dataset.siteTextColor = value;
     syncThemeColor();
     setTextColor(value);
-    savePreference(TEXT_COLOR_STORAGE_KEY, value === "default" ? null : value);
+    savePreference(TEXT_COLOR_STORAGE_KEY, value === "slate" ? null : value);
   }
 
   function selectVersion(value: SiteVersion) {

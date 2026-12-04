@@ -13,6 +13,13 @@ const SHEET_INSET = 8;
 const INNER_RADIUS = SITE_SQUIRCLE_RADIUS - SHEET_INSET;
 const sheetStyle = { "--browse-sheet-inset": `${SHEET_INSET}px` } as CSSProperties;
 
+function durationInMilliseconds(cssTime: string) {
+  const time = cssTime.trim();
+  const duration = Number.parseFloat(time);
+  // The production CSS can serialize milliseconds as seconds.
+  return time.endsWith("s") && !time.endsWith("ms") ? duration * 1000 : duration;
+}
+
 function surfacePath(box: DOMRect, radius: number, smoothing: number) {
   const path = getSvgPath({ width: box.width, height: box.height, cornerRadius: radius, cornerSmoothing: smoothing });
   // The squircle’s M and L coordinates are absolute. Its corner curves are relative.
@@ -94,7 +101,7 @@ export function BrowseSheet({ dock, entries, open, onDismiss, onNavigate, onActi
           { opacity: 0, filter: `${panelShadow}blur(var(--ai-blur))` },
         ],
         {
-          duration: parseFloat(tokens.getPropertyValue("--ai-close-dur")),
+          duration: durationInMilliseconds(tokens.getPropertyValue("--ai-close-dur")),
           easing: tokens.getPropertyValue("--ai-ease").trim(),
           fill: "both",
         },
@@ -125,7 +132,7 @@ export function BrowseSheet({ dock, entries, open, onDismiss, onNavigate, onActi
     const sheetShadow = tokens.getPropertyValue("--filter-elevated").trim();
     const contentEasing = tokens.getPropertyValue("--ai-ease").trim();
     const options: KeyframeAnimationOptions = {
-      duration: parseFloat(tokens.getPropertyValue("--ai-open-dur")),
+      duration: durationInMilliseconds(tokens.getPropertyValue("--ai-open-dur")),
       easing: tokens.getPropertyValue("--detail-splash-ease").trim(),
       fill: "both",
     };

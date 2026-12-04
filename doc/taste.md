@@ -322,10 +322,10 @@ not decorative borders and should remain where required.
   overlays, native controls, and browser chrome. Settings offers Auto, Light,
   and Dark. Dark is the default. Auto follows the operating system.
 - Light uses `#FAFCFD` for the page background and `#374A5F` for filled buttons
-  with Default or Soft slate. Classic in Light uses `#FDFDFC` and black.
-- Text color is a separate setting. Default uses Soft slate in Light and
-  Classic in Dark. Soft slate uses `#374A5F` and `#607083` in Light and
-  `#D8E2EE` and `#A9B9CC` in Dark. Classic uses neutral text colors. The text
+  with Soft slate. Classic in Light uses `#FDFDFC` and black.
+- Text color is a separate setting. Soft slate is the default in both themes.
+  It uses `#374A5F` and `#607083` in Light and `#D8E2EE` and `#A9B9CC`
+  in Dark. Classic uses neutral text colors. The text
   preference is saved independently of the theme.
 - Use Allo as the default typeface, with Helvetica Neue, Helvetica, Arial, and
   the existing CJK fallbacks. Helvetica Neue is selectable in Settings.

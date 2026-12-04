@@ -25,7 +25,7 @@ export const restoreAppearance = `try {
     dataset.siteTypeface = "helvetica";
   }
   const textColor = localStorage.getItem(${JSON.stringify(TEXT_COLOR_STORAGE_KEY)});
-  if (textColor === "slate" || textColor === "classic") {
+  if (textColor === "classic") {
     dataset.siteTextColor = textColor;
   }
   const lightColor = textColor === "classic" ? ${JSON.stringify(CLASSIC_LIGHT_COLOR)} : ${JSON.stringify(THEME_COLORS.light)};
