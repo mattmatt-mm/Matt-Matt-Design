@@ -3,6 +3,7 @@
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { MAX_AI_TURNS } from "@/lib/ai/limits";
+import { isBrowseSheetEntry } from "@/lib/dock-history";
 import { PORTFOLIO_LAUNCH_END, PULL_CARD_PREVIEW_PATH } from "@/lib/portfolio-launch";
 import { isV2Path, originalPathname, v2Href } from "@/lib/site-version";
 import { AiDock } from "@/components/ai/AiDock";
@@ -26,7 +27,7 @@ import {
   parseFocus,
   walkthroughEyebrow,
 } from "@/lib/disciplines";
-import type { TourCatalog } from "@/lib/content";
+import type { PortfolioSearchEntry, TourCatalog } from "@/lib/content";
 import {
   type SplashRun,
   WalkthroughSplash,
@@ -102,6 +103,7 @@ type AIExperienceProps = {
   children: React.ReactNode;
   /** Titles for the walkthrough splash, before its page has loaded. */
   tourCatalog: TourCatalog;
+  browseEntries: PortfolioSearchEntry[];
 };
 
 export function AIExperience(props: AIExperienceProps) {
@@ -110,7 +112,7 @@ export function AIExperience(props: AIExperienceProps) {
   return <SiteAIExperience {...props} pathname={pathname} />;
 }
 
-function SiteAIExperience({ children, tourCatalog, pathname }: AIExperienceProps & { pathname: string }) {
+function SiteAIExperience({ children, tourCatalog, browseEntries, pathname }: AIExperienceProps & { pathname: string }) {
   const pagePath = originalPathname(pathname);
   const trigger = useRef<HTMLButtonElement | null>(null);
   const actionOpener = useRef<HTMLButtonElement | null>(null);
@@ -194,7 +196,7 @@ function SiteAIExperience({ children, tourCatalog, pathname }: AIExperienceProps
       if (!askCookies && !tourDue.current) return;
       timer = window.setTimeout(() => {
         // Someone who has already opened the AI is busy with it.
-        if (openRef.current) return;
+        if (openRef.current || isBrowseSheetEntry()) return;
         if (askCookies) {
           setTourStep("cookies");
           setOpen(true);
@@ -590,6 +592,8 @@ function SiteAIExperience({ children, tourCatalog, pathname }: AIExperienceProps
         triggerRef={trigger}
         onOpen={openAi}
         onNavigate={() => setOpen(false)}
+        browseEntries={browseEntries}
+        onBrowseAction={openPortfolioAction}
       />
       {bubble && !open ? (
         // The cloud speaking unprompted, in the same answer surface and the

@@ -52,20 +52,23 @@ through the guided tour (HR mode).
 **Tokens live in `app/globals.css`. No hardcoded hex or px in components.**
 
 ### Color
-| Token | Light | Dark | Use |
+| Token | Light (Default) | Dark (Default) | Use |
 |---|---|---|---|
-| `--color-bg` | `#FDFDFC` | `#12110F` | Page background |
-| `--color-fg` | `#000000` | `#F3F1EC` | Primary text, active tab, cloud body |
-| `--color-muted` | `#A0A0A0` | `#96938B` | Role line, row labels, inactive tabs, caption sub |
+| `--color-bg` | `#FAFCFD` | `#12110F` | Page background |
+| `--color-fg` | `#374A5F` | `#F3F1EC` | Primary text and active tab |
+| `--color-muted` | `#607083` | `#96938B` | Secondary text |
+| `--color-ink` | `#000000` | `#F3F1EC` | Brand marks |
 | `--color-line` | `#D9D9D9` | `#383631` | Hairlines, dividers, image placeholder |
 | `--color-surface` | `#FFFFFF` | `#1C1B18` | Navigation, trigger, and composer surfaces |
+| `--color-ai-action` | `#374A5F` | `#F3F1EC` | Filled action buttons |
 
-The site follows the operating-system theme by default. Browse → Settings offers
-Auto, Light, and Dark, with the choice saved in the browser. AI answers, the
-tour checklist and the contact fields are white with the elevated shadow in
-light mode (Matt, 2026-10-19) and warm off-white (`#F3F1EC`, near-black text)
-in dark mode; only the AI's action buttons (Accept, Continue, `Send to Matt`
-…) stay dark, on `--color-ai-action`. The squircle surfaces carry their drop
+Dark is the default theme. Browse → Settings offers Auto, Light, and Dark and
+saves the choice in the browser. Auto follows the operating system. Text color
+is saved separately. Default follows the theme’s text palette. Soft slate and
+Classic apply their text colors in either theme. Classic in Light also uses
+`#FDFDFC` for the page background and black for filled buttons. AI answers
+and the tour checklist keep their elevated white surface in Light and warm
+off-white (`#F3F1EC`) in Dark. The squircle surfaces carry their drop
 shadow on an `AiLift` wrapper, because a squircle's own clip trims a filter.
 The page beneath the dock and AI is progressively blurred (`.site-content-blur`).
 The blur grows stronger and reaches higher when the AI opens.
@@ -102,11 +105,12 @@ Verify changes against the export by measuring the live DOM (`getBoundingClientR
 ### Interaction
 - Links underlined, `text-underline-offset: 2px`, `text-decoration-color: --color-line`, hover → fg. `120ms ease-out`, color only.
 - Row hover: title `opacity: .6`. No fills, shadows, or scale.
-- The dock links to **Home** `/` (the Gallery), **Writing** `/writing`, **Fun** `/fun`, and **Browse** `/browse` (magnifying glass). Browse puts **About Matt** `/browse/profile` and **Components** `/components` side by side below search, then keeps the remaining shortcut groups full width.
+- The dock links to **Home** `/` (the Gallery), **Writing** `/writing`, and **Fun** `/fun`. The magnifying glass morphs the dock into the **Browse** sheet. It keeps the current URL and scroll position, and browser Back dismisses it. Direct `/browse` links still open the Browse page. **About Matt** `/browse/profile` and **Components** `/components` sit side by side below search, with AI actions, Settings, and Releases below.
 - The dock is icon-only. Tabs are `60×40` on desktop inside `4px` padding. On phones the columns narrow to fit, and the tabs are `44px` tall. The circular AI trigger sits beside the capsule with an `8px` gap. The dock and AI overlay share the `--dock-*` tokens.
-- On detail pages and Browse subpages, the dock contracts to a capsule with Back and Home. Back uses the return target recorded on the browser history entry and falls back to the section landing page. On a walkthrough, a single X exits to Home. The width morphs over `300ms`.
+- Components, About Matt, Settings, and Releases use their shortcut icon and a small up/down chevron in the active Browse slot. The control still opens the Browse sheet. Home, Writing, and Fun use the magnifying glass.
+- On detail pages, the dock contracts to a capsule with Back and Home. Back uses the return target recorded on the browser history entry and falls back to the section landing page. On a walkthrough, a single X exits to Home. The width morphs over `300ms`.
 - The active tab is one pill that slides between columns in `250ms`, moved by `translateX` in multiples of its own width. The column index is resolved during render, so the server ships it in position — no measurement, no first-paint snap.
-- Home, Writing, Fun, and Browse share a `240ms` page entrance. Content moves in `8px` from the side of the dock you navigated toward and resolves from `2px` blur. Reduced motion skips the entrance animation.
+- Home, Writing, and Fun share a `240ms` page entrance. Content moves in `8px` from the side of the dock you navigated toward and resolves from `2px` blur. Browse opens in `300ms` on the case-study splash curve and shares the AI’s bottom gradient blur. It closes with a `240ms` blur and fade as the dock returns. Reduced motion skips these transitions.
 - Dock tabs use the shared `press-shrink` interaction and play `public/sounds/tap.wav` at volume `0.5`. Each icon has an `sr-only` label.
 - The intro links (LinkedIn, Github, email) and AI Thinking text share the same
   sunset gradient sweep from `components/effects/SunsetShimmer.tsx`. The intro

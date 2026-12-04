@@ -1,0 +1,88 @@
+.dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: calc(3 * var(--spacing)) calc(3 * var(--spacing)) var(--ai-control-bottom);
+  overflow: hidden;
+  overscroll-behavior: contain;
+  border: 0;
+  background: transparent;
+  color: var(--color-fg);
+}
+
+.dialog[open] {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  place-items: end center;
+}
+
+.dialog::backdrop {
+  background: transparent;
+}
+
+.morph,
+.plane {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.morph {
+  visibility: hidden;
+  filter: var(--filter-elevated);
+}
+
+.dialog[data-morphing] .morph {
+  visibility: visible;
+}
+
+.plane,
+.surface {
+  background: var(--color-surface);
+}
+
+.dockFace {
+  position: absolute;
+  pointer-events: none;
+}
+
+.dockFace :global(.site-dock)::before {
+  background: transparent;
+  filter: none;
+}
+
+.lift {
+  position: relative;
+  width: min(100%, 416px);
+  min-height: 0;
+  filter: var(--filter-elevated);
+}
+
+.dialog[data-morphing] .lift {
+  filter: none;
+}
+
+.dialog[data-morphing] .surface {
+  background: transparent;
+}
+
+.surface {
+  overflow: hidden;
+  border-radius: var(--ai-radius);
+}
+
+.content {
+  display: flex;
+  height: min(424px, calc(100dvh - var(--ai-control-bottom) - 3 * var(--spacing)));
+  flex-direction: column;
+  gap: calc(4 * var(--spacing));
+  padding: var(--browse-sheet-inset);
+}
+
+.content :global(.browse-shortcuts) {
+  gap: calc(4 * var(--spacing));
+}

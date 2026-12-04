@@ -28,8 +28,8 @@ The interface should feel quiet, exact, warm, and intentional.
 - Let type, position, whitespace, and muted color create hierarchy.
 - Keep the portfolio flat and editorial; reserve elevation for floating controls.
 - Prefer one decisive treatment over several decorative effects.
-- Preserve the warm off-white/black light palette and the warm near-black/
-  off-white dark palette, restrained grays, Helvetica Neue typography, and 4px
+- Preserve the cool off-white Light and warm near-black Dark backgrounds,
+  restrained accents, Helvetica Neue typography, and 4px
   spacing rhythm.
 - Avoid generic SaaS styling, glassmorphism, and unnecessary nested cards.
 
@@ -52,7 +52,7 @@ The interface should feel quiet, exact, warm, and intentional.
 - Use a 16px corner-radius input and `0.6` corner smoothing for elevated control
   surfaces. This includes the AI composer, response, contact form, and
   `Send to Matt` button.
-- Browse grid cards and list groups use 16px squircles. Their icon tiles
+- Standalone Browse grid cards and list groups use 16px squircles. Their icon tiles
   use 8px squircles.
 - The navigation bar, its active tab, and the Home actions use capsules.
   The AI trigger uses a true circle. See section 5 for the radii.
@@ -65,7 +65,9 @@ The interface should feel quiet, exact, warm, and intentional.
   radius = half the height there is no corner left to smooth, so a capsule or
   circle takes plain `border-radius` and skips `SiteSquircle`.
 - A corner treatment defines geometry. Use capsules for the navigation dock,
-  the Browse search field, and the Home action style.
+  the standalone Browse search field, and the Home action style. The Browse
+  sheet uses a 16px squircle with an 8px inset and 8px inner squircles for its
+  search field and shortcut surfaces.
 - **Uniform inset.** A control or surface nested in a corner of its container
   sits the same distance from every edge it is near: top, bottom and side
   alike. If the container's height leaves 8px above and below a button, the
@@ -118,11 +120,20 @@ not decorative borders and should remain where required.
 - A text field and an adjacent button in the same row share a visible height.
   Align the top and bottom edges of their surfaces.
 - **Contact me** on Let’s work reuses the filled Home action pill.
-- A magnifying glass opens Browse from the dock. **About Matt** and
-  **Components** sit side by side below search. The full-width groups below
-  hold Selected work, Writing, and Fun, then AI actions, then Settings and
-  Releases together, with Releases directly below Settings.
+  Both use 24px of horizontal padding on desktop and 12px on phones.
+- The bottom dock’s magnifying glass opens Browse as a sheet over the current
+  page. Browser Back dismisses the sheet and preserves the page’s scroll position.
+  **About Matt** and **Components** sit side by side below search. The full-width
+  groups hold AI actions, then Settings and Releases together. Search includes
+  site destinations as well as individual entries. The sheet is 424px tall where
+  it fits. Its results scroll inside the same height as the shortcuts.
+  Search result rows have 16px padding on both sides. Titles align with the
+  leading edge of the search icon.
+  Enter opens the first result on desktop. On phones, visitors tap a result.
+  The toolbar’s down chevron closes the sheet.
   Each row has an icon on the left, a label, and a chevron on the right.
+  About Matt uses a blue icon tile, Components green, and Releases yellow.
+  Ask Matt’s AI, Guided walkthrough, and Settings use monochrome icons.
   Grid cards and list groups share a 12px content inset at their outer edges.
   Grid labels align with their icons, and list dividers align with their labels.
 - Releases uses the reading column with the newest version first. Each version
@@ -140,14 +151,15 @@ not decorative borders and should remain where required.
   in an `sr-only` span so the tab still announces itself. Both dock layouts use
   Phosphor HouseSimple for Home.
 - Switching dock tabs shows the destination as soon as it is ready.
-- On detail pages and Browse subpages, the dock contracts into a capsule with
+- On detail pages, the dock contracts into a capsule with
   Back on the left and Home on the right, beside the AI trigger. Each control
   is one dock height wide and uses a 20px icon. Back returns to the visitor’s
   previous site page or the section landing page on direct arrival. The width
   morphs over 300ms on `--ai-ease`, with a 3px blur on the outgoing controls.
   Detail pages are served contracted. See `doc/navigation-release-notes-plan.md`.
-- Settings and About Matt use the compact dock. Back returns to Browse on a
-  direct visit.
+- On Components, About Matt, Settings, and Releases, the active Browse tab
+  shows the page’s shortcut icon and a small up/down chevron on the right. Pressing it
+  opens Browse. On Home, Writing, and Fun, it shows the magnifying glass.
 - Bar and active tab are capsules — radius is half the height, 24px and 20px.
   The AI trigger is a 48×48px circle, a separate sibling with an 8px dock gap.
 - Every dock measurement derives from `--dock-tab-w`, `--dock-tab-h`,
@@ -227,8 +239,8 @@ not decorative borders and should remain where required.
   row so the panel's clip cannot cut it.
 - Its buttons are squircles under the response, 40px tall with the 8px
   companion gap, and flat — no shadow:
-  - Primary (Accept, Walk me through, Continue, Start walkthrough): dark,
-    on `--color-ai-action` — the one dark surface left in the AI.
+  - Primary (Accept, Walk me through, Continue, Start walkthrough) uses
+    `--color-ai-action` with its matching text color.
   - Secondary (Decline, No thanks, Ask a question): the Notes copy button's
     fill, an 8% tint of the text colour mixed over the surface; 14% on hover.
     It is translucent (64%, 72% on hover) over a 10px backdrop blur, so it
@@ -308,24 +320,31 @@ not decorative borders and should remain where required.
 - Use the existing background, foreground, muted, and divider tokens.
 - Apply the chosen theme across the site, including navigation, AI controls,
   overlays, native controls, and browser chrome. Settings offers Auto, Light,
-  and Dark. Auto follows the operating system.
+  and Dark. Dark is the default. Auto follows the operating system.
+- Light uses `#FAFCFD` for the page background and `#374A5F` for filled buttons
+  with Default or Soft slate. Classic in Light uses `#FDFDFC` and black.
+- Text color is a separate setting. Default uses Soft slate in Light and
+  Classic in Dark. Soft slate uses `#374A5F` and `#607083` in Light and
+  `#D8E2EE` and `#A9B9CC` in Dark. Classic uses neutral text colors. The text
+  preference is saved independently of the theme.
 - Use Allo as the default typeface, with Helvetica Neue, Helvetica, Arial, and
   the existing CJK fallbacks. Helvetica Neue is selectable in Settings.
   Typeface and theme preferences are saved in the browser.
 - Do not invent off-scale sizes or weights to create hierarchy.
-- Elevated controls use the theme surface on its warm background without a
+- Elevated controls use the theme surface on its page background without a
   solid border.
 - AI answers, the tour checklist and the contact fields are light surfaces:
-  white with black text and the elevated shadow (20px black at 5%, plus the
-  1px rim) in light mode, warm off-white `#F3F1EC` with near-black text in
-  dark mode (the form a step darker, `#E4E1DA`). Only the action buttons stay
-  dark: black with white text in light mode, the off-white in dark mode.
+  white with the elevated shadow (20px black at 5%, plus the 1px rim) in light
+  mode, warm off-white `#F3F1EC` in dark mode (the form a step darker, `#E4E1DA`).
+  The panels use the selected palette’s text colors for light surfaces. Filled
+  buttons use white text on slate or black in Light and near-black text on off-white
+  in Dark.
   History: black in both themes, then black only in light mode
   (2026-10-18), then white in light mode with only the buttons dark (Matt,
   2026-10-19). The sunset beam is always its light variant. A squircle's
   drop shadow goes on a wrapper (`AiLift`), since its own clip path trims a
   filter. Do not add an AI accent color.
-- Secondary copy and placeholders use the existing muted grays.
+- Secondary copy and placeholders use the theme’s muted colors.
 - Writing aligns its heading, the newest post’s cover, and the grid of other
   posts to the 1024px column. The featured date, title, and summary keep
   a narrower measure. Each post card has one link.
@@ -345,14 +364,20 @@ not decorative borders and should remain where required.
 - Standard resizing uses `cubic-bezier(0.22, 1, 0.36, 1)`, around 300ms open
   and 240ms close.
 - Ordinary content travel stays near 8px with at most 3px transient blur.
-- Switching among Home, Writing, Fun, and Browse fades the incoming page in
+- Switching among Home, Writing, and Fun fades the incoming page in
   over 240ms with 8px of horizontal travel in dock order and 2px of blur.
   Direct loads and reduced motion show the page immediately.
+- Browse opens in 300ms on the case-study splash curve.
+  The dock capsule expands into a 16px squircle with the standard elevated
+  shadow. Its icons leave inside the expanding shape. The same bottom gradient
+  blur used by the AI expands behind Browse. The sheet closes in place with
+  a 240ms fade and 3px of blur as the dock returns. Reduced motion skips both transitions.
 - Interactive rows in the project list, Writing, Experience, and Browse send
   one color pulse outward along the existing divider on hover or keyboard
   focus. The gray rule stays visible. Reduced motion skips the pulse.
 - When switching V2 tabs or gallery views, the previous control contracts to
   its icon and the next expands in place. Incoming letters sharpen one by one.
+  Gallery view icons align to the start of the button while their labels expand.
 - Animated text swaps use a brief blur and about 2px of vertical movement.
   For reduced motion, keep the opacity transition. [Emil Kowalski's design engineering skill](https://github.com/emilkowalski/skills/blob/main/skills/emil-design-eng/SKILL.md)
 - Avoid decorative bounce, parallax, and persistent page movement.

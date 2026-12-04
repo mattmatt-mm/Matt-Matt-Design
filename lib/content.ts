@@ -12,7 +12,7 @@ import type { Discipline } from "@/lib/disciplines";
 import type { FunCategory } from "@/lib/fun-categories";
 import { componentCatalog, componentsPath } from "@/lib/component-library";
 import { letsWorkDefaults, type LetsWorkSettings } from "@/lib/lets-work";
-import { releasesPath } from "@/lib/site";
+import { letsWorkPath, profilePath, profileTitle, releasesPath } from "@/lib/site";
 
 const reader = createReader(process.cwd(), keystaticConfig);
 
@@ -426,6 +426,17 @@ export type PortfolioSearchEntry = {
   keywords: string;
 };
 
+const siteSearchPages: PortfolioSearchEntry[] = [
+  { href: "/", title: "Home", kind: "Site", keywords: "homepage portfolio selected work gallery projects" },
+  { href: "/writing", title: "Writing", kind: "Site", keywords: "writings blog posts articles essays" },
+  { href: "/fun", title: "Fun", kind: "Site", keywords: "experiments side projects gallery 3D motion illustration" },
+  { href: profilePath, title: profileTitle, kind: "Site", keywords: "profile experience bio testimonials" },
+  { href: componentsPath, title: "Components", kind: "Site", keywords: "component library demos code" },
+  { href: letsWorkPath, title: "Let’s work", kind: "Site", keywords: "contact services rates book a meeting" },
+  { href: "/browse/settings", title: "Settings", kind: "Site", keywords: "preferences appearance theme typeface text color slate" },
+  { href: releasesPath, title: "Releases", kind: "Site", keywords: "changelog version history build notes GitHub pull requests" },
+];
+
 /** Search the public card descriptions without reading bodies or rendering media. */
 export async function getPortfolioSearchEntries(): Promise<PortfolioSearchEntry[]> {
   const [work, writing, fun] = await Promise.all([
@@ -435,6 +446,7 @@ export async function getPortfolioSearchEntries(): Promise<PortfolioSearchEntry[
   ]);
 
   return [
+    ...siteSearchPages,
     ...work.map(({ slug, entry }) => ({
       href: `/work/${slug}`,
       title: entry.title,
@@ -459,12 +471,6 @@ export async function getPortfolioSearchEntries(): Promise<PortfolioSearchEntry[
       kind: "Component" as const,
       keywords: `${description} ${group}`,
     })),
-    {
-      href: releasesPath,
-      title: "Releases",
-      kind: "Site",
-      keywords: "changelog version history build notes GitHub pull requests",
-    },
   ];
 }
 

@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { siteDescription, siteShortName, siteTitle } from "@/lib/site";
+import { THEME_COLORS } from "@/lib/site-appearance";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
@@ -10,8 +11,8 @@ export default function manifest(): MetadataRoute.Manifest {
     start_url: "/",
     scope: "/",
     display: "standalone",
-    background_color: "#FDFDFC",
-    theme_color: "#FDFDFC",
+    background_color: THEME_COLORS.dark,
+    theme_color: THEME_COLORS.dark,
     icons: [
       {
         src: "/icons/chrome-192x192.png",

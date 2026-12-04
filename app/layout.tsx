@@ -11,13 +11,13 @@ import {
   siteUrl,
 } from "@/lib/site";
 import { AIExperience } from "@/components/ai/AIExperience";
-import { getTourCatalog } from "@/lib/content";
+import { getPortfolioSearchEntries, getTourCatalog } from "@/lib/content";
 import { DetailTransition } from "@/components/effects/DetailTransition";
 import { SmoothScrollLens } from "@/components/effects/SmoothScrollLens";
 import { ImageZoom } from "@/components/effects/ImageZoom";
 import { ThumbnailMorph } from "@/components/effects/ThumbnailMorph";
 import { ViewCursor } from "@/components/effects/ViewCursor";
-import { restoreAppearance, THEME_COLORS, THEME_COLOR_META_ID } from "@/lib/site-appearance";
+import { restoreAppearance, SYSTEM_LIGHT_THEME_COLOR_META_ID, THEME_COLORS, THEME_COLOR_META_ID } from "@/lib/site-appearance";
 import { preparePortfolioLaunch } from "@/lib/portfolio-launch";
 import { prepareDockHistory } from "@/lib/dock-history";
 import "allo-font";
@@ -57,24 +57,30 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  colorScheme: "light dark",
+  colorScheme: "dark light",
 };
 
 export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
-  const tourCatalog = await getTourCatalog();
+  const [tourCatalog, browseEntries] = await Promise.all([getTourCatalog(), getPortfolioSearchEntries()]);
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-site-theme="dark" suppressHydrationWarning>
       <head>
         <meta
           id={THEME_COLOR_META_ID}
           name="theme-color"
-          media="not all"
+          media="all"
+          content={THEME_COLORS.dark}
+          suppressHydrationWarning
+        />
+        <meta
+          id={SYSTEM_LIGHT_THEME_COLOR_META_ID}
+          name="theme-color"
+          media="(prefers-color-scheme: light)"
           content={THEME_COLORS.light}
           suppressHydrationWarning
         />
-        <meta name="theme-color" media="(prefers-color-scheme: light)" content={THEME_COLORS.light} />
         <meta name="theme-color" media="(prefers-color-scheme: dark)" content={THEME_COLORS.dark} />
         <script dangerouslySetInnerHTML={{ __html: restoreAppearance }} />
         <script dangerouslySetInnerHTML={{ __html: preparePortfolioLaunch }} />
@@ -88,7 +94,7 @@ export default async function RootLayout({
       <body suppressHydrationWarning>
         <SquircleNoScript />
         <DetailTransition>
-          <AIExperience tourCatalog={tourCatalog}>
+          <AIExperience tourCatalog={tourCatalog} browseEntries={browseEntries}>
             <div data-lens-content>{children}</div>
           </AIExperience>
         </DetailTransition>

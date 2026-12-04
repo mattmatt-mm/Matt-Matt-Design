@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowLeft } from "@phosphor-icons/react/dist/ssr/ArrowLeft";
+import { CaretUpDown } from "@phosphor-icons/react/dist/ssr/CaretUpDown";
 import { MagnifyingGlass } from "@phosphor-icons/react/dist/ssr/MagnifyingGlass";
 import { HouseSimple } from "@phosphor-icons/react/dist/ssr/HouseSimple";
 import { PenNib } from "@phosphor-icons/react/dist/ssr/PenNib";
@@ -15,13 +16,25 @@ import {
   useEffect,
   useOptimistic,
   useRef,
+  useState,
   useSyncExternalStore,
 } from "react";
+import { BrowseSheet, BROWSE_SHEET_ID } from "@/components/BrowseSheet";
+import { browseDestinations } from "@/components/PortfolioBrowse";
 import { CloudAvatar } from "@/components/ai/CloudAvatar";
+import type { PortfolioAction } from "@/components/ai/PortfolioActions";
 import type { BloubExpressionId } from "@/components/ai/vendor/bloub/bloub";
 import { useDockDrag } from "@/components/library/useDockDrag";
 import { track } from "@/lib/analytics";
-import { dockBackSteps, noDockBackSteps, subscribeToDockHistory } from "@/lib/dock-history";
+import type { PortfolioSearchEntry } from "@/lib/content";
+import {
+  dockBackSteps,
+  isBrowseSheetEntry,
+  noBrowseSheetEntry,
+  noDockBackSteps,
+  pushBrowseSheet,
+  subscribeToDockHistory,
+} from "@/lib/dock-history";
 import { letsWorkPath, profilePath, profileTitle } from "@/lib/site";
 import { isV2Path } from "@/lib/site-version";
 
@@ -32,6 +45,7 @@ const tabs = [
   { href: "/browse", label: "Browse", icon: MagnifyingGlass },
 ];
 
+const browseModes = Object.values(browseDestinations);
 const TAP_VOLUME = 0.5;
 
 const CONTENT_DETAIL = /^\/(work|writing|fun)\/[^/]+/;
@@ -42,20 +56,29 @@ export function AiDock({
   onOpen,
   onNavigate,
   triggerRef,
+  browseEntries,
+  onBrowseAction,
 }: {
   aiOpen: boolean;
   expression: BloubExpressionId;
   onOpen: () => void;
   onNavigate: () => void;
   triggerRef?: Ref<HTMLButtonElement>;
+  browseEntries: PortfolioSearchEntry[];
+  onBrowseAction: (action: PortfolioAction, opener: HTMLButtonElement) => void;
 }) {
   const pathname = usePathname();
   const inlineNavigation = isV2Path(pathname);
   const tapSound = useRef<HTMLAudioElement | null>(null);
+  const dock = useRef<HTMLElement>(null);
+  const browseButton = useRef<HTMLButtonElement>(null);
+  const dismissing = useRef(false);
+  const browseAction = useRef<PortfolioAction | null>(null);
+  const browseMode = browseModes.find(({ href }) => href === pathname);
 
   // Detail pages use compact navigation. A walkthrough has a single exit.
   const walkthrough = pathname.startsWith("/tour/");
-  const browseSubpage = pathname.startsWith("/browse/");
+  const browseSubpage = !browseMode && pathname.startsWith("/browse/");
   const letsWork = pathname === letsWorkPath;
   const componentDetail = pathname.startsWith("/components/");
   const detail = walkthrough || browseSubpage || letsWork || componentDetail || CONTENT_DETAIL.test(pathname);
@@ -76,10 +99,15 @@ export function AiDock({
 
   const router = useRouter();
   const backSteps = useSyncExternalStore(subscribeToDockHistory, dockBackSteps, noDockBackSteps);
+  const browseEntry = useSyncExternalStore(subscribeToDockHistory, isBrowseSheetEntry, noBrowseSheetEntry);
+  const [leavingBrowse, setLeavingBrowse] = useState(false);
+  const browseOpen = browseEntry && !leavingBrowse && !tabsHidden;
   const compactHidden = !detail || aiOpen;
 
   const isActive = (href: string) =>
-    pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
+    pathname === href ||
+    (href === "/browse" && Boolean(browseMode)) ||
+    (href !== "/" && pathname.startsWith(`${href}/`));
 
   // The pill slides to this column. Resolved during render, so the server sends
   // it already in place — there is no first-paint snap to suppress.
@@ -88,11 +116,22 @@ export function AiDock({
 
   const { pillRef, dragHandlers } = useDockDrag(tabs.length, activeIndex, tabsHidden, pathname, (index) => {
     tap();
+    if (tabs[index].href === "/browse") {
+      pushBrowseSheet();
+      return;
+    }
     startTransition(() => {
       previewDrop(index);
       router.push(tabs[index].href);
     });
   });
+
+  useEffect(() => {
+    if (!browseEntry) {
+      dismissing.current = false;
+      setLeavingBrowse(false);
+    }
+  }, [browseEntry]);
 
   useEffect(() => {
     const audio = new Audio("/sounds/tap.wav");
@@ -111,6 +150,20 @@ export function AiDock({
       void audio.play().catch(() => {});
     }
     onNavigate();
+  }
+
+  function dismissBrowse() {
+    if (dismissing.current || !isBrowseSheetEntry()) return;
+    dismissing.current = true;
+    window.history.back();
+  }
+
+  function finishBrowse() {
+    const button = browseButton.current;
+    const action = browseAction.current;
+    browseAction.current = null;
+    if (button && action) onBrowseAction(action, button);
+    else if (!tabsHidden && !isBrowseSheetEntry()) button?.focus({ preventScroll: true });
   }
 
   return (
@@ -141,10 +194,8 @@ export function AiDock({
         }
       >
         <div className="site-dock-shadow">
-          {/* Capsules, so no squircle: at radius = half the height there is no
-              corner left to smooth, and a clip path would disagree with the
-              border-radius the inset rim and bevel are drawn against. */}
           <nav
+            ref={dock}
             className="site-dock"
             aria-label="Portfolio sections"
             aria-hidden={aiOpen || inlineNavigation || undefined}
@@ -187,33 +238,60 @@ export function AiDock({
             </div>
             {tabs.map((tab) => {
               const active = isActive(tab.href);
-              const Icon = tab.icon;
-
-              return (
-                <Link
-                  key={tab.href}
-                  href={tab.href}
-                  aria-current={active ? (pathname === tab.href ? "page" : "location") : undefined}
-                  aria-hidden={tabsHidden ? "true" : undefined}
-                  tabIndex={tabsHidden ? -1 : undefined}
-                  className="site-dock-tab press-shrink"
-                  data-dock-tab=""
-                  data-active={active ? "true" : "false"}
-                  draggable={active ? false : undefined}
-                  onClick={tap}
-                >
+              const isBrowse = tab.href === "/browse";
+              const mode = isBrowse ? browseMode : undefined;
+              const Icon = mode?.icon ?? tab.icon;
+              const face = (
+                <>
                   <span className="site-dock-icon" aria-hidden="true">
                     <Icon size={20} weight="regular" />
                   </span>
-                  <span className="sr-only">{tab.label}</span>
+                  {mode && <CaretUpDown className="site-dock-browse-caret" size={12} aria-hidden="true" />}
+                  <span className="sr-only">{mode ? `${tab.label} (${mode.title})` : tab.label}</span>
+                </>
+              );
+              const tabProps = {
+                "aria-hidden": tabsHidden ? true : undefined,
+                tabIndex: tabsHidden ? -1 : undefined,
+                className: "site-dock-tab press-shrink",
+                "data-dock-tab": "",
+                "data-active": active ? "true" : "false",
+              };
+
+              if (isBrowse) {
+                return (
+                  <button
+                    {...tabProps}
+                    key={tab.href}
+                    ref={browseButton}
+                    type="button"
+                    aria-controls={BROWSE_SHEET_ID}
+                    aria-current={mode ? "page" : undefined}
+                    aria-expanded={browseOpen}
+                    aria-haspopup="dialog"
+                    onClick={() => { tap(); pushBrowseSheet(); }}
+                  >
+                    {face}
+                  </button>
+                );
+              }
+
+              return (
+                <Link
+                  {...tabProps}
+                  key={tab.href}
+                  href={tab.href}
+                  aria-current={active ? (pathname === tab.href ? "page" : "location") : undefined}
+                  draggable={active ? false : undefined}
+                  onClick={tap}
+                >
+                  {face}
                 </Link>
               );
             })}
           </nav>
         </div>
         <div className="ai-trigger-shell">
-          {/* A true circle, so no squircle: at radius = half the width there is
-              no corner left to smooth. */}
           <div className="ai-trigger-surface navigation-surface" aria-hidden="true" />
           <button
             ref={triggerRef}
@@ -229,6 +307,17 @@ export function AiDock({
           </button>
         </div>
       </div>
+      {!inlineNavigation && (
+        <BrowseSheet
+          dock={dock}
+          entries={browseEntries}
+          open={browseOpen}
+          onDismiss={dismissBrowse}
+          onNavigate={() => setLeavingBrowse(true)}
+          onAction={(action) => { browseAction.current = action; dismissBrowse(); }}
+          onClosed={finishBrowse}
+        />
+      )}
     </>
   );
 }

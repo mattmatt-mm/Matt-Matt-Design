@@ -19,25 +19,26 @@
    Components must not contain raw hex values or off-scale pixel numbers.
    --------------------------------------------------------------------------- */
 @theme {
-  /* Color — sampled from raw/*.svg */
-  --color-bg: #fdfdfc;
-  --color-fg: #000000;
-  --color-muted: #a0a0a0;
-  --color-muted-readable: #737373;
+  /* Light uses a cool background and slate text. */
+  --color-bg: #fafcfd;
+  --color-ink: #000000;
+  --color-fg: #374a5f;
+  --color-muted: #607083;
+  --color-muted-readable: var(--color-muted);
   --color-error: #b42318;
   --color-line: #d9d9d9;
   --color-surface: #ffffff;
   --color-surface-active: rgb(0 0 0 / 5%);
-  --color-content-mask-clear: rgb(253 253 252 / 0%);
-  --color-content-mask-solid: rgb(253 253 252 / 94%);
+  --color-content-mask-clear: rgb(250 252 253 / 0%);
+  --color-content-mask-solid: rgb(250 252 253 / 94%);
   /* The AI's answers and panels are white with the elevated shadow in the
      light theme; only its action buttons stay dark (Matt, 2026-10-19). */
   --color-ai-response: #ffffff;
-  --color-on-ai-response: #000000;
+  --color-on-ai-response: var(--color-fg);
   --color-ai-form: #ffffff;
-  --color-ai-form-muted: #737373;
+  --color-ai-form-muted: var(--color-muted-readable);
   --color-ai-form-divider: rgb(0 0 0 / 8%);
-  --color-ai-action: #000000;
+  --color-ai-action: #374a5f;
   --color-on-ai-action: #ffffff;
   --color-shimmer-sunset-coral: #ff5032;
   --color-shimmer-sunset-orange: #ffa028;
@@ -63,6 +64,7 @@
   --color-sticker-paper: #fffdf7;
   --color-browse-blue: #72b8fa;
   --color-browse-teal: #60c5ae;
+  --color-browse-yellow: #ffd60a;
 
   /* Spacing — px, not rem, so the 4px grid never drifts with root font-size.
      1 = 4px, 2 = 8px, 3 = 12px, 4 = 16px, 6 = 24px, 8 = 32px,
@@ -155,6 +157,7 @@
     --ai-open-dur: 300ms;
     --ai-close-dur: 240ms;
     --ai-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --detail-splash-ease: cubic-bezier(.81, 0, .26, 1);
     --ai-travel: 8px;
     /* Wider than ordinary content travel: this is a sideways exchange, and 8px
        reads as a wobble rather than a move. */
@@ -218,7 +221,18 @@
     gap: var(--dock-gap);
     transform: translateX(-50%);
     pointer-events: none;
-    transition: width var(--ai-open-dur) var(--ai-ease);
+    transition:
+      width var(--ai-open-dur) var(--ai-ease),
+      opacity var(--ai-close-dur) var(--ai-ease);
+  }
+
+  html[data-browse-sheet="open"] .site-dock-row {
+    opacity: 0;
+    transition-duration: var(--ai-open-dur), 120ms;
+  }
+
+  html[data-browse-sheet="open"] .site-dock-row .site-dock-shadow {
+    visibility: hidden;
   }
 
   .site-dock-row[data-detail="true"] {
@@ -281,9 +295,9 @@
     }
   }
 
-  /* Open: the AI's arc, tall enough that the row above the composer sits in
-     the denser part. Beneath the AI layer, so its content stays on top. */
-  .site-content-mask[data-ai-open="true"] {
+  /* Expand the same arc behind the AI and Browse surfaces. */
+  .site-content-mask[data-ai-open="true"],
+  html[data-browse-sheet="open"] .site-content-mask {
     z-index: 59;
     height: min(600px, 72dvh);
     transition-duration: var(--ai-open-dur);
@@ -331,9 +345,14 @@
     --dock-blur-opacity: 0;
   }
 
-  .site-content-mask[data-ai-open="true"] .site-content-blur {
+  .site-content-mask[data-ai-open="true"] .site-content-blur,
+  html[data-browse-sheet="open"] .site-content-blur {
     opacity: 1;
     transition-duration: var(--ai-open-dur);
+  }
+
+  html[data-browse-sheet] :is(.site-content-mask, .site-content-blur) {
+    transition-timing-function: var(--detail-splash-ease);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -464,6 +483,14 @@
   .site-dock-icon {
     display: grid;
     place-items: center;
+  }
+
+  .site-dock-browse-caret {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-end: var(--spacing);
+    translate: 0 -50%;
+    color: var(--color-muted-readable);
   }
 
   .site-dock-tab:hover {
@@ -638,12 +665,53 @@
     gap: 16px;
   }
 
+  .browse-sheet-toolbar {
+    display: grid;
+    flex: none;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .browse-sheet-toolbar > .browse-search-clear {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .browse-sheet-toolbar > .browse-search {
+    grid-column: 1;
+    grid-row: 1;
+    border-radius: calc(var(--ai-radius) - var(--browse-sheet-inset));
+    background: var(--color-surface-active);
+  }
+
+  .browse-sheet-toolbar > .browse-search:focus-within {
+    outline-offset: calc(-1 * var(--spacing) / 2);
+  }
+
+  .browse-sheet-list {
+    min-height: 0;
+    flex: 1;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+
+  .browse-sheet-list .browse-result-kind {
+    font-size: 0.875rem;
+  }
+
+  .browse-search,
+  .browse-result,
+  .browse-empty {
+    padding-inline: calc(4 * var(--spacing));
+  }
+
   .browse-search {
     display: flex;
     min-height: 48px;
     align-items: center;
     gap: 12px;
-    padding-inline: 16px 4px;
+    padding-inline-end: var(--spacing);
     border-radius: 24px;
     color: var(--color-muted-readable);
   }
@@ -711,7 +779,7 @@
 
   .browse-featured-card,
   .browse-shortcut-group {
-    border-radius: var(--ai-radius);
+    border-radius: calc(var(--ai-radius) - var(--browse-sheet-inset, 0px));
     background: color-mix(in srgb, var(--color-surface) 97%, var(--color-fg));
   }
 
@@ -786,10 +854,8 @@
   }
 
   .browse-shortcut[data-tone="blue"] { --browse-accent: var(--color-browse-blue); }
-  .browse-shortcut[data-tone="peach"] { --browse-accent: var(--color-shimmer-sunset-rose); }
-  .browse-shortcut[data-tone="gold"] { --browse-accent: var(--color-note-band); }
-  .browse-shortcut[data-tone="violet"] { --browse-accent: var(--color-avatar); }
   .browse-shortcut[data-tone="teal"] { --browse-accent: var(--color-browse-teal); }
+  .browse-shortcut[data-tone="yellow"] { --browse-accent: var(--color-browse-yellow); }
 
   .browse-shortcut-icon {
     display: grid;
@@ -798,7 +864,7 @@
     place-items: center;
     border-radius: 8px;
     background: color-mix(in srgb, var(--browse-accent) 32%, var(--color-surface));
-    color: color-mix(in srgb, var(--color-fg) 78%, var(--browse-accent));
+    color: color-mix(in srgb, var(--color-ink) 78%, var(--browse-accent));
   }
 
   .browse-shortcut-label {
@@ -1667,9 +1733,20 @@
     color-scheme: light;
     --wide-page-width: min(var(--container-wide), 100vw - 48px);
 
+    &:where([data-site-text-color="classic"]) {
+      --color-bg: #fdfdfc;
+      --color-fg: var(--color-ink);
+      --color-muted: #a0a0a0;
+      --color-muted-readable: #737373;
+      --color-content-mask-clear: rgb(253 253 252 / 0%);
+      --color-content-mask-solid: rgb(253 253 252 / 94%);
+      --color-ai-action: var(--color-ink);
+    }
+
     @variant site-dark {
       color-scheme: dark;
       --color-bg: #12110f;
+      --color-ink: #f3f1ec;
       --color-fg: #f3f1ec;
       --color-muted: #96938b;
       --color-muted-readable: #b2afa7;
@@ -1682,10 +1759,7 @@
       --color-surface-active: rgb(243 241 236 / 8%);
       --color-content-mask-clear: rgb(18 17 15 / 0%);
       --color-content-mask-solid: rgb(18 17 15 / 94%);
-      /* The AI's surfaces invert rather than stay black: a black answer on a
-         near-black page had no edge to it. Off-white with near-black text is
-         the light theme mirrored — there the surface is the text colour too.
-         Matt asked for this on 2026-10-18. */
+      /* The dark theme keeps the AI's panels light, with near-black text. */
       --color-ai-response: #f3f1ec;
       --color-on-ai-response: #12110f;
       --color-ai-form: #e4e1da;
@@ -1706,6 +1780,14 @@
         inset 0 3px 2px 0 rgb(243 241 236 / 10%),
         inset 0 -2px 4px 0 rgb(243 241 236 / 10%);
       --filter-navigation: drop-shadow(0 2px 10px rgb(0 0 0 / 30%));
+
+      &[data-site-text-color="slate"] {
+        --color-fg: #d8e2ee;
+        --color-muted: #a9b9cc;
+        --color-muted-readable: var(--color-muted);
+        --color-on-ai-response: #374a5f;
+        --color-ai-form-muted: #536477;
+      }
     }
   }
 
@@ -1719,6 +1801,7 @@
   }
 
   html[data-portfolio-launch],
+  html[data-browse-sheet],
   html[data-detail-transition="cover"] {
     overflow: hidden;
   }
@@ -2450,7 +2533,7 @@
       width: fit-content;
     }
 
-    .home-feed-actions .home-feed-action {
+    .home-feed-action {
       padding-inline: 24px;
     }
   }

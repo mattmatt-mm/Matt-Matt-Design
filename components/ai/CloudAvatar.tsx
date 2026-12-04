@@ -201,7 +201,7 @@ export function CloudAvatar({
             <path d={frame.bodyPath} />
           </clipPath>
         </defs>
-        <path d={frame.bodyPath} fill="var(--color-fg)" />
+        <path d={frame.bodyPath} fill="var(--color-ink)" />
         <g clipPath={`url(#${clipId})`} fill="var(--color-bg)">
           {frame.eyes.map((eye, index) => (
             <path
