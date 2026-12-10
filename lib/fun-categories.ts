@@ -4,9 +4,9 @@
  * See doc/fun-tab-plan.md.
  */
 export const FUN_CATEGORIES = [
-  { value: "3d", label: "3D" },
   { value: "motion", label: "Motion" },
   { value: "illustration", label: "Illustration" },
+  { value: "branding", label: "Branding" },
 ] as const;
 
 export type FunCategory = (typeof FUN_CATEGORIES)[number]["value"];

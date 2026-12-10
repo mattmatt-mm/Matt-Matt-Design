@@ -618,9 +618,8 @@ portfolio but not its look. See `doc/reading-width-rail-cursor-stats-plan.md`.
 - Fun (Matt, 2026-10-23, after a hackathon portfolio grid and a file
   inspector view of one poster): side work as a masonry wall up to 1024px wide,
   with three columns on desktop and two on a phone. The title and filters align with
-  the gallery's left edge, as on Components. All, 3D, Motion, and Illustration
-  are text links with the active filter in fg. Incipe Board pre-order appears
-  under both 3D and Motion.
+  the gallery's left edge, as on Components. All, Motion, Illustration, and
+  Branding are text links with the active filter in fg.
   A tile morphs into its piece's page, like a gallery card into a case
   study, and the dock contracts to Back and Home. That page is the work
   centred with its colours as 32px dots on the left and its details on the
