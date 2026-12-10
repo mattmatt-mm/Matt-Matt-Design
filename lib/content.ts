@@ -429,7 +429,7 @@ export type PortfolioSearchEntry = {
 const siteSearchPages: PortfolioSearchEntry[] = [
   { href: "/", title: "Home", kind: "Site", keywords: "homepage portfolio selected work gallery projects" },
   { href: "/writing", title: "Writing", kind: "Site", keywords: "writings blog posts articles essays" },
-  { href: "/fun", title: "Fun", kind: "Site", keywords: "experiments side projects gallery 3D motion illustration" },
+  { href: "/fun", title: "Fun", kind: "Site", keywords: "experiments side projects gallery motion illustration branding" },
   { href: profilePath, title: profileTitle, kind: "Site", keywords: "profile experience bio testimonials" },
   { href: componentsPath, title: "Components", kind: "Site", keywords: "component library demos code" },
   { href: letsWorkPath, title: "Let’s work", kind: "Site", keywords: "contact services rates book a meeting" },
